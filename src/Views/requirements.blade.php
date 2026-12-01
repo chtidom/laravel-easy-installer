@@ -3,13 +3,13 @@
 @section('title', trans('installer::installer_messages.requirements.title'))
 @section('container')
     <ul class="list">
-        <li class="list__item {{ $phpSupportInfo['supported'] ? 'success' : 'error' }}">PHP Version >= {{ $phpSupportInfo['minimum'] }}</li>
+        <li class="list__item">PHP Version >= {{ $phpSupportInfo['minimum'] }}<i class="right-aligned fa-solid  {{ $phpSupportInfo['supported'] ? 'fa-square-check success' : 'fa-circle-xmark error' }}"></i></li>
     </ul>
     
     <ul class="list">
         <legend>{{ trans('installer::installer_messages.requirements.php_extensions')}}</legend>
         @foreach($requirements['requirements'] as $extention => $enabled)
-            <li class="list__item {{ $enabled ? 'success' : 'error' }}">{{ $extention }}</li>
+            <li class="list__item">{{ $extention }}<i class="right-aligned fa-solid  {{ $enabled ? 'fa-square-check success' : 'fa-circle-xmark error' }}"></i></li>
         @endforeach
     </ul>
 
@@ -20,4 +20,4 @@
             </a>
         </div>
     @endif
-@stop
+@endsection

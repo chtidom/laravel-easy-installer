@@ -56,6 +56,33 @@ return [
         'success' => 'Your .env file settings have been saved.',
         'errors' => 'Unable to save the .env file, Please create it manually.',
     ],
+
+        /**
+     *
+     * Database page translations.
+     *
+     */
+    'database' => [
+        'title' => 'Bases de données',
+    ],
+
+    /**
+     *
+     * LDAP page translations.
+     *
+     */
+    'ldap' => [
+        'title' => 'Serveur LDAP',
+    ],
+
+    /**
+     *
+     * Mail page translations.
+     *
+     */
+    'mail' => [
+        'title' => 'Serveur mail',
+    ],
     
     'install' => 'Install',
 

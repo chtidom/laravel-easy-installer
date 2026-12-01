@@ -31,7 +31,7 @@ return [
      *
      */
     'requirements' => [
-        'title' => 'Prérequis',
+        'title' => 'Prérequis PHP',
         'php_extensions' => "Extensions PHP"
     ],
 
@@ -57,6 +57,33 @@ return [
         'save' => 'Enregistrer .env',
         'success' => 'Votre fichier .env a été sauvegardé.',
         'errors' => 'Impossible d’enregistrer le fichier .env, il faut que vous le créiez manuellement.',
+    ],
+
+    /**
+     *
+     * Database page translations.
+     *
+     */
+    'database' => [
+        'title' => 'Bases de données',
+    ],
+
+    /**
+     *
+     * LDAP page translations.
+     *
+     */
+    'ldap' => [
+        'title' => 'Serveur LDAP',
+    ],
+
+    /**
+     *
+     * Mail page translations.
+     *
+     */
+    'mail' => [
+        'title' => 'Serveur mail',
     ],
 
 

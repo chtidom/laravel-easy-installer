@@ -10,7 +10,8 @@
 
 
     <link href="{{ asset('installer/css/style.css') }}" rel="stylesheet"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+    <link href="{{ asset('installer/css/fontawesome/css/all.min.css') }}" rel="stylesheet"/>
+
     @yield('style')
 
 </head>
@@ -24,8 +25,14 @@
         <ul class="step">
             @foreach (config('installer.steps', []) as $step)
                 <li class="step__divider"></li>
-                <li class="step__item {{ isActive('LaravelInstaller::' . $step['key']) }}">
+                <li class="step__item {{ isActive('LaravelInstaller::' . $step['key']) }} {{ !empty($step['tooltip']) ? 'tooltip' : '' }}">
                     <i class="step__icon {{ $step['icon'] ?? '' }}"></i>
+                    @if (!empty($step['tooltip']))
+                    @php 
+                    $txt = trans("installer::installer_messages.".$step['tooltip']);
+                    @endphp
+                    <span class="tooltiptext">{{ $txt }}</span>
+                    @endif
                 </li>
             @endforeach
             <li class="step__divider"></li>

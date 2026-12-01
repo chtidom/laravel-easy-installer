@@ -1,5 +1,13 @@
 <?php
 
+use Chtidom\LaravelEasyInstaller\Controllers\DatabaseController;
+use Chtidom\LaravelEasyInstaller\Controllers\EnvironmentController;
+use Chtidom\LaravelEasyInstaller\Controllers\LdapController;
+use Chtidom\LaravelEasyInstaller\Controllers\MailController;
+use Chtidom\LaravelEasyInstaller\Controllers\PermissionsController;
+use Chtidom\LaravelEasyInstaller\Controllers\RequirementsController;
+use Chtidom\LaravelEasyInstaller\Controllers\WelcomeController;
+
 return [
 
     /*
@@ -47,7 +55,7 @@ return [
     ],
      /*
     |--------------------------------------------------------------------------
-    | Étapes de l'installateur
+    | Étapes de l'installeur
     |--------------------------------------------------------------------------
     |
     | Chaque entrée crée une route GET et une pastille dans la barre
@@ -57,6 +65,7 @@ return [
     | - uri      : chemin de l'URL (relatif au préfixe "install")
     | - action   : [ClasseDuControleur::class, 'methode']
     | - icon     : classe CSS de l'icône dans la barre d'étapes
+    | - tooltip  : texte du tooltip
     |
     | Vous pouvez ajouter autant d'étapes que nécessaire, y compris des
     | contrôleurs de VOTRE application (namespace App\...).
@@ -65,34 +74,53 @@ return [
 
     'steps' => [
         [
-            'key'    => 'welcome',
-            'uri'    => '/',
-            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\WelcomeController::class, 'welcome'],
-            'icon'   => 'welcome',
+            'key'       => 'welcome',
+            'uri'       => '/',
+            'action'    => [WelcomeController::class, 'welcome'],
+            'icon'      => 'fa-solid fa-info',
+            'tooltip'   => null
         ],
         [
-            'key'    => 'requirements',
-            'uri'    => 'requirements',
-            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\RequirementsController::class, 'requirements'],
-            'icon'   => 'requirements',
+            'key'       => 'requirements',
+            'uri'       => 'requirements',
+            'action'    => [RequirementsController::class, 'requirements'],
+            'icon'      => 'fa-solid fa-list-check',
+            'tooltip'   => 'requirements.title'
         ],
         [
-            'key'    => 'permissions',
-            'uri'    => 'permissions',
-            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\PermissionsController::class, 'permissions'],
-            'icon'   => 'permissions',
+            'key'       => 'permissions',
+            'uri'       => 'permissions',
+            'action'    => [PermissionsController::class, 'permissions'],
+            'icon'      => 'fa-solid fa-pen-to-square',
+            'tooltip'   => 'permissions.title'
         ],
         [
-            'key'    => 'environment',
-            'uri'    => 'environment',
-            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\EnvironmentController::class, 'environment'],
-            'icon'   => 'update',
+            'key'       => 'environment',
+            'uri'       => 'environment',
+            'action'    => [EnvironmentController::class, 'environment'],
+            'icon'      => 'fa-solid fa-house-laptop',
+            'tooltip'   => 'environment.title'
         ],
         [
-            'key'    => 'database',
-            'uri'    => 'database',
-            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\DatabaseController::class, 'database'],
-            'icon'   => 'database',
+            'key'       => 'database',
+            'uri'       => 'database',
+            'action'    => [DatabaseController::class, 'database'],
+            'icon'      => 'fa-solid fa-database',
+            'tooltip'   => 'database.title'
+        ],
+        [
+            'key'       => 'ldap',
+            'uri'       => 'ldap',
+            'action'    => [LdapController::class, 'ldap'],
+            'icon'      => 'fa-solid fa-address-book',
+            'tooltip'   => 'ldap.title'
+        ],
+        [
+            'key'       => 'mail',
+            'uri'       => 'mail',
+            'action'    => [MailController::class, 'mail'],
+            'icon'      => 'fa-solid fa-envelopes-bulk',
+            'tooltip'   => 'mail.title'
         ],
 
         // ----- Vos étapes personnalisées : ajoutez simplement des entrées ici -----

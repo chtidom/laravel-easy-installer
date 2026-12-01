@@ -2329,37 +2329,12 @@ input[type=text] {
     font-style: normal;
     width: 40px;
     height: 40px;
-    display: -ms-flexbox;
-    display: -webkit-box;
-    display: flex;
-    -ms-flex-pack: center;
-    -webkit-box-pack: center;
-    justify-content: center;
-    -ms-flex-align: center;
-    -webkit-box-align: center;
-    align-items: center;
     border-radius: 50%;
     color: #fff;
-}
-.step__icon.welcome:before {
-    content: '\f144';
-    font-family: Ionicons;
-}
-.step__icon.requirements:before {
-    content: '\f127';
-    font-family: Ionicons;
-}
-.step__icon.permissions:before {
-    content: '\f296';
-    font-family: Ionicons;
-}
-.step__icon.database:before {
-    content: '\f454';
-    font-family: Ionicons;
-}
-.step__icon.update:before {
-    content: '\f2bf';
-    font-family: Ionicons;
+    font-size: 25px;
+    font-family: Fontawesome;
+    display: grid !important;
+    place-items: center;
 }
 .main {
     margin-top: -20px;
@@ -2461,15 +2436,13 @@ input[type=text] {
   bottom: 0;
   font-size:15px;
 }
-.list__item.success:before {
+.list__item .success {
     color: #2ecc71;
-    content: '\f120';
-    font-family: Ionicons;
+    font-size:20px;
 }
-.list__item.error:before {
+.list__item .error {
     color: #e74c3c;
-    content: '\f128';
-    font-family: Ionicons;
+    font-size:20px;
 }
 .list__item:last-child {
     border-bottom: none;
@@ -2496,12 +2469,12 @@ input[type=text] {
 .list__item--permissions.success span:before {
     color: #2ecc71;
     content: '\f120';
-    font-family: Ionicons;
+    font-family: Fontawesome;
 }
 .list__item--permissions.error span:before {
     color: #e74c3c;
     content: '\f128';
-    font-family: Ionicons;
+    font-family: Fontawesome;
 }
 .list__item--permissions:before {
     content: '' !important;
@@ -2868,4 +2841,47 @@ legend {
   color: white;
   padding: 5px 10px;
   margin:-0x;
+}
+
+.right-aligned {
+    position:absolute;
+    right:10px !important;
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 120px;
+  background-color: #555;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 50%;
+  margin-left: -60px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tooltip .tooltiptext::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #555 transparent transparent transparent;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
 }

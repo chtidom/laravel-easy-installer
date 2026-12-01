@@ -2,20 +2,7 @@
 
 @section('title', trans('installer::installer_messages.environment.title'))
 @section('style')
-    <link href="{{ asset('installer/froiden-helper/helper.css') }}" rel="stylesheet"/>
-    <style>
-        .form-control{
-            height: 14px;
-            width: 100%;
-        }
-        .has-error{
-            color: red;
-        }
-        .has-error input{
-            color: black;
-            border:1px solid red;
-        }
-    </style>
+    <link href="{{ asset('installer/helpers/helper.css') }}" rel="stylesheet"/>
 @endsection
 @section('container')
     <form method="post" action="{{ route('LaravelInstaller::environmentSave') }}" id="env-form">
@@ -46,9 +33,9 @@
         </div>
         <div class="modal-footer">
             <div class="buttons">
-                <button class="button" onclick="checkEnv();return false">
+                <a class="button" onclick="checkEnv();return false">
                     {{ trans('installer::installer_messages.next') }}
-                </button>
+                </a>
             </div>
         </div>
     </form>
@@ -63,10 +50,10 @@
             });
         }
     </script>
-@stop
+@endsection
 @section('scripts')
     <script src="{{ asset('installer/js/jQuery-2.2.0.min.js') }}"></script>
-    <script src="{{ asset('installer/froiden-helper/helper.js')}}"></script>
+    <script src="{{ asset('installer/helpers/helper.js')}}"></script>
     <script>
         $.ajaxSetup({
             headers: {

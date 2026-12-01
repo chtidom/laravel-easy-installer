@@ -6,4 +6,4 @@
     <div class="buttons">
         <a href="{{ route('LaravelInstaller::requirements') }}" class="button">{{ trans('installer::installer_messages.next') }}</a>
     </div>
-@stop
+@endsection

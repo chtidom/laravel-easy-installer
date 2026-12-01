@@ -7,8 +7,9 @@
     @endif
     <ul class="list">
         @foreach($permissions['permissions'] as $permission)
-        <li class="list__item list__item--permissions {{ $permission['isSet'] ? 'success' : 'error' }}">
-            {{ $permission['folder'] }}<span>{{ $permission['permission'] }}</span>
+        <li class="list__item list__item--permissions">
+            {{ $permission['folder'] }} ({{ $permission['permission'] }})
+            <i class="right-aligned fa-solid  {{ $permission['isSet'] ? 'fa-square-check success' : 'fa-circle-xmark error' }}"></i>
         </li>
         @endforeach
     </ul>
@@ -16,7 +17,7 @@
 
     <div class="buttons">
         @if ( ! isset($permissions['errors']))
-            <a class="button" href="{{ route('LaravelInstaller::database') }}">
+            <a class="button" href="{{ route('LaravelInstaller::environment') }}">
                 {{ trans('installer::installer_messages.next') }}
             </a>
         @else
@@ -26,4 +27,4 @@
         @endif
     </div>
 
-@stop
+@endsection

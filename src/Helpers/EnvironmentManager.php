@@ -63,11 +63,11 @@ class EnvironmentManager
         $dbPassword = $input->get('password');
 
         $databaseSetting = 'DB_HOST=' . $dbHost . '
-DB_DATABASE=' . $dbName . '
-DB_USERNAME=' . $dbUsername . '
-DB_PASSWORD="' . $dbPassword . '"
-APP_URL="' . request()->getSchemeAndHttpHost() . '"
-';
+                            DB_DATABASE=' . $dbName . '
+                            DB_USERNAME=' . $dbUsername . '
+                            DB_PASSWORD="' . $dbPassword . '"
+                            APP_URL="' . request()->getSchemeAndHttpHost() . '"
+                            ';
 
         // @ignoreCodingStandard
         $rows       = explode("\n", $env);
