@@ -1,6 +1,6 @@
 <?php
 
-namespace Chtidom\LaravelInstaller\Helpers;
+namespace Chtidom\LaravelEasyInstaller\Helpers;
 
 class PermissionsChecker
 {
