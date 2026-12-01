@@ -1,13 +1,13 @@
 <?php
 
-namespace Froiden\LaravelInstaller\Middleware;
+namespace Chtidom\LaravelEasyInstaller\Middleware;
 
 use Closure;
 use DB;
 
 /**
  * Class canInstall
- * @package Froiden\LaravelInstaller\Middleware
+ * @package Chtidom\LaravelEasyInstaller\Middleware
  */
 
 class canInstall
