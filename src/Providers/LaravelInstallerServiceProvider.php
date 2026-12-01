@@ -1,10 +1,10 @@
 <?php
 
-namespace Froiden\LaravelInstaller\Providers;
+namespace Chtidom\LaravelEasyInstaller\Providers;
 
 use Illuminate\Routing\Router;
 use Illuminate\Support\ServiceProvider;
-use Froiden\LaravelInstaller\Middleware\canInstall;
+use Chtidom\LaravelEasyInstaller\Middleware\canInstall;
 
 class LaravelInstallerServiceProvider extends ServiceProvider
 {
