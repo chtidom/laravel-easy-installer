@@ -19,5 +19,5 @@
       "src/functions.php"
     ]
   },
-  "minimum-stability": "dev"
+  "minimum-stability": "stable"
 }
