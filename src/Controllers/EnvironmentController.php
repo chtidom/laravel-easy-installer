@@ -1,14 +1,14 @@
 <?php
 
-namespace Chtidom\LaravelInstaller\Controllers;
+namespace Chtidom\LaravelEasyInstaller\Controllers;
 
 use Illuminate\Routing\Controller;
-use Chtidom\LaravelInstaller\Helpers\EnvironmentManager;
-use Chtidom\LaravelInstaller\Request\UpdateRequest;
+use Chtidom\LaravelEasyInstaller\Helpers\EnvironmentManager;
+use Chtidom\LaravelEasyInstaller\Request\UpdateRequest;
 
 /**
  * Class EnvironmentController
- * @package Chtidom\LaravelInstaller\Controllers
+ * @package Chtidom\LaravelEasyInstaller\Controllers
  */
 class EnvironmentController extends Controller
 {
