@@ -1,10 +1,10 @@
 <?php
 
-namespace Chtidom\LaravelInstaller\Controllers;
+namespace Chtidom\LaravelEasyInstaller\Controllers;
 
 use App\Http\Requests;
 use Illuminate\Routing\Controller;
-use Chtidom\LaravelInstaller\Helpers\PermissionsChecker;
+use Chtidom\LaravelEasyInstaller\Helpers\PermissionsChecker;
 
 class PermissionsController extends Controller
 {
