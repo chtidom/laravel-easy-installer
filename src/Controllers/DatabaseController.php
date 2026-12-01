@@ -1,9 +1,9 @@
 <?php
 
-namespace Froiden\LaravelInstaller\Controllers;
+namespace Chtidom\LaravelInstaller\Controllers;
 
 use Illuminate\Routing\Controller;
-use Froiden\LaravelInstaller\Helpers\DatabaseManager;
+use Chtidom\LaravelInstaller\Helpers\DatabaseManager;
 
 class DatabaseController extends Controller
 {
