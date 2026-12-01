@@ -1,6 +1,6 @@
 <?php
 
-namespace Chtidom\LaravelInstaller\Helpers;
+namespace Chtidom\LaravelEasyInstaller\Helpers;
 
 use Exception;
 use Illuminate\Database\SQLiteConnection;
