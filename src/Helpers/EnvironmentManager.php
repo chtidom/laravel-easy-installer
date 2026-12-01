@@ -1,6 +1,6 @@
 <?php
 
-namespace Chtidom\LaravelInstaller\Helpers;
+namespace Chtidom\LaravelEasyInstaller\Helpers;
 
 use Exception;
 use Illuminate\Http\Request;
@@ -99,7 +99,7 @@ APP_URL="' . request()->getSchemeAndHttpHost() . '"
                 $message = trans('messages.environment.errors');
             }
 
-        return Reply::redirect(route('LaravelInstaller::requirements'), $message);
+        return Reply::redirect(route('LaravelEasyInstaller::requirements'), $message);
 
 
         } catch (\PDOException $e) {
