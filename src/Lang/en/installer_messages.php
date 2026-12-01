@@ -10,6 +10,7 @@ return [
     'title' => 'Laravel Installer',
     'next' => 'Next Step',
     'finish' => 'Install',
+    'fix_the_errors' => 'Please fix the below error and then click',
 
 
     /**
@@ -40,6 +41,7 @@ return [
      */
     'permissions' => [
         'title' => 'Permissions',
+        'checkPermissionAgain' => 'Check Permissions Again'
     ],
 
 
@@ -68,5 +70,5 @@ return [
         'finished' => 'Application has been successfully installed.',
         'exit' => 'Click here to exit',
     ],
-    'checkPermissionAgain' => ' Check Permission Again'
+    
 ];

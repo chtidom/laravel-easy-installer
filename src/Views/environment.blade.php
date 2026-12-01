@@ -1,6 +1,6 @@
-@extends('vendor.installer.layouts.master')
+@extends('installer::layouts.master')
 
-@section('title', trans('installer_messages.environment.title'))
+@section('title', trans('installer::installer_messages.environment.title'))
 @section('style')
     <link href="{{ asset('installer/froiden-helper/helper.css') }}" rel="stylesheet"/>
     <style>
@@ -47,7 +47,7 @@
         <div class="modal-footer">
             <div class="buttons">
                 <button class="button" onclick="checkEnv();return false">
-                    {{ trans('installer_messages.next') }}
+                    {{ trans('installer::installer_messages.next') }}
                 </button>
             </div>
         </div>

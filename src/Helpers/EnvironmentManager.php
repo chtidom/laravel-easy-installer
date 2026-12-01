@@ -54,7 +54,7 @@ class EnvironmentManager
     public function saveFile(Request $input)
     {
 
-        $message = trans('messages.environment.success');
+        $message = trans('installer::messages.environment.success');
 
         $env = $this->getEnvContent();
         $dbName = $input->get('database');
@@ -96,7 +96,7 @@ APP_URL="' . request()->getSchemeAndHttpHost() . '"
             try {
                 file_put_contents($this->envPath, $env);
             } catch (Exception $e) {
-                $message = trans('messages.environment.errors');
+                $message = trans('installer::messages.environment.errors');
             }
 
         return Reply::redirect(route('LaravelInstaller::requirements'), $message);

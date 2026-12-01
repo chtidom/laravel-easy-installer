@@ -1,9 +1,9 @@
-@extends('vendor.installer.layouts.master')
+@extends('installer::layouts.master')
 
-@section('title', trans('installer_messages.permissions.title'))
+@section('title', trans('installer::installer_messages.permissions.title'))
 @section('container')
     @if (isset($permissions['errors']))
-        <div class="alert alert-danger">Please fix the below error and the click  {{ trans('installer_messages.checkPermissionAgain') }}</div>
+        <div class="alert alert-danger">{{ trans('installer::installer_messages.fix_the_errors')}} {{ trans('installer::installer_messages.permissions.checkPermissionAgain') }}</div>
     @endif
     <ul class="list">
         @foreach($permissions['permissions'] as $permission)
@@ -17,11 +17,11 @@
     <div class="buttons">
         @if ( ! isset($permissions['errors']))
             <a class="button" href="{{ route('LaravelInstaller::database') }}">
-                {{ trans('installer_messages.next') }}
+                {{ trans('installer::installer_messages.next') }}
             </a>
         @else
             <a class="button" href="javascript:window.location.href='';">
-                {{ trans('installer_messages.checkPermissionAgain') }}
+                {{ trans('installer::installer_messages.permissions.checkPermissionAgain') }}
             </a>
         @endif
     </div>

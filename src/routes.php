@@ -1,40 +1,26 @@
 <?php
+
 include 'functions.php';
-Route::group(['prefix' => 'install', 'as' => 'LaravelInstaller::', 'namespace' => 'Chtidom\LaravelEasyInstaller\Controllers', 'middleware' => ['web', 'install']], function()
-{
-    Route::get('/', [
-            'as' => 'welcome',
-            'uses' => 'WelcomeController@welcome'
-        ]);
 
-        Route::get('environment', [
-            'as' => 'environment',
-            'uses' => 'EnvironmentController@environment'
-        ]);
+Route::group([
+    'prefix'     => 'install',
+    'as'         => 'LaravelInstaller::',
+    'middleware' => ['web', 'install'],
+], function () {
 
-        Route::get('environment/save', [
-            'as' => 'environmentSave',
-            'uses' => 'EnvironmentController@save'
-        ]);
+    // Étapes visibles dans la barre de progression
+    foreach (config('installer.steps', []) as $step) {
+        Route::get($step['uri'], $step['action'])
+            ->name($step['key']);
+    }
 
-        Route::get('requirements', [
-            'as' => 'requirements',
-            'uses' => 'RequirementsController@requirements'
-        ]);
+    // Routes annexes (soumissions, finalisation, etc.)
+    foreach (config('installer.extra_routes', []) as $route) {
+        $r = Route::get($route['uri'], $route['action'])
+            ->name($route['key']);
 
-        Route::get('permissions', [
-            'as' => 'permissions',
-            'uses' => 'PermissionsController@permissions'
-        ]);
-
-        Route::get('database', [
-            'as' => 'database',
-            'uses' => 'DatabaseController@database'
-        ]);
-
-        Route::get('final', [
-            'as' => 'final',
-            'uses' => 'FinalController@finish'
-        ]);
-
+        if (! empty($route['middleware'])) {
+            $r->middleware($route['middleware']);
+        }
+    }
 });

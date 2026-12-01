@@ -17,6 +17,6 @@ class FinalController extends Controller
     {
         $fileManager->update();
 
-        return view('vendor.installer.finished');
+        return view('installer::finished');
     }
 }

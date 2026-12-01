@@ -7,8 +7,10 @@ return [
      * Shared translations.
      *
      */
-    'title' => 'Installateur de Laravel',
+    'title' => 'Installeur de CFMS',
     'next' => 'Suivant',
+    'finish' => 'Installer',
+    'fix_the_errors' => 'Merci de corriger les erreurs et de cliquer sur',
 
 
     /**
@@ -17,8 +19,9 @@ return [
      *
      */
     'welcome' => [
-        'title'   => 'Bienvenue dans l’installateur...',
-        'message' => 'Bienvenue dans le programme d’installation.',
+        'title'   => 'Bienvenue dans l’installeur de CFMS',
+        'message' => "Le projet CFMS sert à gérer des plateaux de matériels scientifiques et les réservations des matériels par des utilisateurs qualifiés, déclarés dans un serveur LDAP. 
+						<br><br>C'est un ensemble de 4 composants principaux : <ul><li>un client JAVA de comptage à installer sur les ordinateurs,</li><li>un serveur LDAP,</li><li>une application Web d'administration basée sur Laravel 10 & livewire 2</li> <li>et l'application web de réservation, dérivée du projet PHP OpenSource LibreBooking.</li></ul></p>",
     ],
 
 
@@ -29,6 +32,7 @@ return [
      */
     'requirements' => [
         'title' => 'Prérequis',
+        'php_extensions' => "Extensions PHP"
     ],
 
 
@@ -39,6 +43,7 @@ return [
      */
     'permissions' => [
         'title' => 'Permissions',
+        'checkPermissionAgain' => 'Vérifier les permissions'
     ],
 
 
@@ -48,7 +53,7 @@ return [
      *
      */
     'environment' => [
-        'title' => 'Paramètres d’environment',
+        'title' => 'Paramètres d’environnement',
         'save' => 'Enregistrer .env',
         'success' => 'Votre fichier .env a été sauvegardé.',
         'errors' => 'Impossible d’enregistrer le fichier .env, il faut que vous le créiez manuellement.',
