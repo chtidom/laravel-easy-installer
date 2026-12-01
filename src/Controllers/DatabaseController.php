@@ -1,9 +1,9 @@
 <?php
 
-namespace Chtidom\LaravelInstaller\Controllers;
+namespace Chtidom\LaravelEasyInstaller\Controllers;
 
 use Illuminate\Routing\Controller;
-use Chtidom\LaravelInstaller\Helpers\DatabaseManager;
+use Chtidom\LaravelEasyInstaller\Helpers\DatabaseManager;
 
 class DatabaseController extends Controller
 {
@@ -34,7 +34,7 @@ class DatabaseController extends Controller
         set_time_limit(0);
         $response = $this->databaseManager->migrateAndSeed();
 
-        return redirect()->route('LaravelInstaller::final')
+        return redirect()->route('LaravelEasyInstaller::final')
                          ->with(['message' => $response]);
     }
 }
