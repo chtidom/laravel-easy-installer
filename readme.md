@@ -1,8 +1,5 @@
 # Laravel Web Installer
 
-[![Packagist License](https://poser.pugx.org/froiden/laravel-installer/license)]()
-[![Total Downloads](https://poser.pugx.org/froiden/laravel-installer/d/total)](https://packagist.org/packages/froiden/laravel-installer)
-
 Laravel Web installer checks for the following things and installs the application in one go.
 
 1. Check For Server Requirements.
@@ -21,23 +18,23 @@ You need to have `.env` to the root
 1)  If you are running **Laravel 5 or above** :
 
 ```
-composer require froiden/laravel-installer:1.9.0
+composer require chtidom/laravel-easy-installer
 ```
 OR add this line to `composer.json`
 
 ```
 "require": {
-    "froiden/laravel-installer": "1.9.0"
+    "chtidom/laravel-easy-installer": "@dev"
 }
 ```
 2)  If you are running **Laravel 11 or above** :
 ```
-composer require froiden/laravel-installer:11.0.0
+composer require chtidom/laravel-easy-installer
 ```
 OR add this line to `composer.json`
 ```
 "require": {
-    "froiden/laravel-installer": "11.0.0"
+    "chtidom/laravel-easy-installer": "@dev"
 }
 ```
 
@@ -45,7 +42,7 @@ After updating the composer, add the ServiceProvider to the providers array in `
 
 ```
 'providers' => [
-    Froiden\LaravelInstaller\Providers\LaravelInstallerServiceProvider::class,
+    Chtidom\LaravelEasyInstaller\Providers\LaravelInstallerServiceProvider::class,
 ];
 ```
 
@@ -54,7 +51,7 @@ For laravel version 11.x and greater, add the serviceprovider to the providers a
 
 ```
 [
-    Froiden\LaravelInstaller\Providers\LaravelInstallerServiceProvider::class,
+    Chtidom\LaravelEasyInstaller\Providers\LaravelInstallerServiceProvider::class,
 ];
 ```
 
@@ -62,7 +59,7 @@ For laravel version 11.x and greater, add the serviceprovider to the providers a
 
 Before using this package you need to run :
 ```bash
-php artisan vendor:publish --provider="Froiden\LaravelInstaller\Providers\LaravelInstallerServiceProvider"
+php artisan vendor:publish --provider="Chtidom\LaravelEasyInstaller\Providers\LaravelInstallerServiceProvider"
 ```
 
 You will notice additional files and folders appear in your project :
@@ -74,7 +71,5 @@ You will notice additional files and folders appear in your project :
 
 ## Installing your application
 - **Install:** In order to install your application, go to the `/install` url and follow the instructions.
-## Screenshots
- 
-![Laravel web installer](http://public.froid.works/knap1.png)
+
 

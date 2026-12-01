@@ -34,7 +34,7 @@ class DatabaseController extends Controller
         set_time_limit(0);
         $response = $this->databaseManager->migrateAndSeed();
 
-        return redirect()->route('LaravelEasyInstaller::final')
+        return redirect()->route('LaravelInstaller::final')
                          ->with(['message' => $response]);
     }
 }

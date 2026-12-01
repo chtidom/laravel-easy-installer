@@ -19,5 +19,12 @@
       "src/functions.php"
     ]
   },
-  "minimum-stability": "stable"
+  "minimum-stability": "stable",
+  "extra": {
+    "laravel": {
+        "providers": [
+            "Chtidom\\LaravelEasyInstaller\\Providers\\LaravelInstallerServiceProvider"
+        ]
+    }
+}
 }

@@ -99,7 +99,7 @@ APP_URL="' . request()->getSchemeAndHttpHost() . '"
                 $message = trans('messages.environment.errors');
             }
 
-        return Reply::redirect(route('LaravelEasyInstaller::requirements'), $message);
+        return Reply::redirect(route('LaravelInstaller::requirements'), $message);
 
 
         } catch (\PDOException $e) {
