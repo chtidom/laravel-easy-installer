@@ -1,14 +1,14 @@
 <?php
 
-namespace Froiden\LaravelInstaller\Controllers;
+namespace Chtidom\LaravelInstaller\Controllers;
 
 use Illuminate\Routing\Controller;
-use Froiden\LaravelInstaller\Helpers\EnvironmentManager;
-use Froiden\LaravelInstaller\Request\UpdateRequest;
+use Chtidom\LaravelInstaller\Helpers\EnvironmentManager;
+use Chtidom\LaravelInstaller\Request\UpdateRequest;
 
 /**
  * Class EnvironmentController
- * @package Froiden\LaravelInstaller\Controllers
+ * @package Chtidom\LaravelInstaller\Controllers
  */
 class EnvironmentController extends Controller
 {
