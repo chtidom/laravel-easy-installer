@@ -1,9 +1,9 @@
 <?php
 
-namespace Chtidom\LaravelInstaller\Controllers;
+namespace Chtidom\LaravelEasyInstaller\Controllers;
 
 use Illuminate\Routing\Controller;
-use Chtidom\LaravelInstaller\Helpers\InstalledFileManager;
+use Chtidom\LaravelEasyInstaller\Helpers\InstalledFileManager;
 
 class FinalController extends Controller
 {
