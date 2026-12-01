@@ -1,6 +1,6 @@
 <?php
 
-namespace Froiden\LaravelEasyInstaller\Helpers;
+namespace Chtidom\LaravelEasyInstaller\Helpers;
 
 use Illuminate\Contracts\Validation\Validator;
 
