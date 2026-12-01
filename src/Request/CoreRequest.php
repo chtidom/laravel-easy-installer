@@ -1,8 +1,8 @@
 <?php
 
-    namespace Froiden\LaravelInstaller\Request;
+namespace Chtidom\LaravelEasyInstaller\Request;
 
-use Froiden\LaravelInstaller\Helpers\Reply;
+use Chtidom\LaravelEasyInstaller\Helpers\Reply;
 use Illuminate\Foundation\Http\FormRequest;
 
 
