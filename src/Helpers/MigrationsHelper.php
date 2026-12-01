@@ -1,11 +1,11 @@
 <?php
 
-namespace Chtidom\LaravelInstaller\Helpers;
+namespace Chtidom\LaravelEasyInstaller\Helpers;
 use Illuminate\Support\Facades\DB;
 
 /**
  * Class MigrationsHelper
- * @package Chtidom\LaravelInstaller\Helpers
+ * @package Chtidom\LaravelEasyInstaller\Helpers
  */
 
 trait MigrationsHelper
