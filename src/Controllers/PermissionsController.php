@@ -1,10 +1,10 @@
 <?php
 
-namespace Froiden\LaravelInstaller\Controllers;
+namespace Chtidom\LaravelInstaller\Controllers;
 
 use App\Http\Requests;
 use Illuminate\Routing\Controller;
-use Froiden\LaravelInstaller\Helpers\PermissionsChecker;
+use Chtidom\LaravelInstaller\Helpers\PermissionsChecker;
 
 class PermissionsController extends Controller
 {
