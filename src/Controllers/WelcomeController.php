@@ -1,6 +1,6 @@
 <?php
 
-namespace Chtidom\LaravelInstaller\Controllers;
+namespace Chtidom\LaravelEasyInstaller\Controllers;
 
 use Illuminate\Routing\Controller;
 
