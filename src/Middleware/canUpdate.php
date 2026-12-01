@@ -1,10 +1,10 @@
 <?php
 
-    namespace Froiden\LaravelInstaller\Middleware;
+    namespace Chtidom\LaravelEasyInstaller\Middleware;
 
     use Closure;
-    use Froiden\LaravelInstaller\Helpers\MigrationsHelper;
-    use Froiden\LaravelInstaller\Middleware\canInstall;
+    use Chtidom\LaravelEasyInstaller\Helpers\MigrationsHelper;
+    use Chtidom\LaravelEasyInstaller\Middleware\canInstall;
 
     class canUpdate
     {
