@@ -1,9 +1,9 @@
 <?php
 
-namespace Froiden\LaravelInstaller\Controllers;
+namespace Chtidom\LaravelInstaller\Controllers;
 
 use Illuminate\Routing\Controller;
-use Froiden\LaravelInstaller\Helpers\InstalledFileManager;
+use Chtidom\LaravelInstaller\Helpers\InstalledFileManager;
 
 class FinalController extends Controller
 {
