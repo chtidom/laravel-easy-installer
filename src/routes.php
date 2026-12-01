@@ -1,6 +1,6 @@
 <?php
-    include 'functions.php';
-Route::group(['prefix' => 'install', 'as' => 'LaravelInstaller::', 'namespace' => 'Froiden\LaravelInstaller\Controllers', 'middleware' => ['web', 'install']], function()
+include 'functions.php';
+Route::group(['prefix' => 'install', 'as' => 'LaravelInstaller::', 'namespace' => 'Chtidom\LaravelEasyInstaller\Controllers', 'middleware' => ['web', 'install']], function()
 {
     Route::get('/', [
             'as' => 'welcome',
