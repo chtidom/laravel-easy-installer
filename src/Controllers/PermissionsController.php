@@ -27,7 +27,7 @@ class PermissionsController extends Controller
      *
      * @return \Illuminate\View\View
      */
-    public function permissions()
+    public function getScreen()
     {
         $permissions = $this->permissions->check(
             config('installer.permissions')

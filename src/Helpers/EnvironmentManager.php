@@ -4,7 +4,6 @@ namespace Chtidom\LaravelEasyInstaller\Helpers;
 
 use Exception;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 
 class EnvironmentManager
 {

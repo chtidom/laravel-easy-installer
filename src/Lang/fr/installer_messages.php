@@ -7,10 +7,14 @@ return [
      * Shared translations.
      *
      */
-    'title' => 'Installeur de CFMS',
-    'next' => 'Suivant',
+    
+    'english' => "Anglais",
     'finish' => 'Installer',
     'fix_the_errors' => 'Merci de corriger les erreurs et de cliquer sur',
+    'french' => "Français",
+    'generate' => 'Générer',
+    'next' => 'Suivant',
+    'title' => 'Installeur de CFMS',
 
 
     /**
@@ -19,9 +23,9 @@ return [
      *
      */
     'welcome' => [
-        'title'   => 'Bienvenue dans l’installeur de CFMS',
-        'message' => "Le projet CFMS sert à gérer des plateaux de matériels scientifiques et les réservations des matériels par des utilisateurs qualifiés, déclarés dans un serveur LDAP. 
+        'message' => "Le projet CFMS sert à gérer des plateaux de matériels scientifiques<br>et les réservations des matériels par des utilisateurs qualifiés, déclarés dans un serveur LDAP. 
 						<br><br>C'est un ensemble de 4 composants principaux : <ul><li>un client JAVA de comptage à installer sur les ordinateurs,</li><li>un serveur LDAP,</li><li>une application Web d'administration basée sur Laravel 10 & livewire 2</li> <li>et l'application web de réservation, dérivée du projet PHP OpenSource LibreBooking.</li></ul></p>",
+        'title'   => 'Bienvenue dans l’installeur de CFMS',
     ],
 
 
@@ -31,8 +35,8 @@ return [
      *
      */
     'requirements' => [
-        'title' => 'Prérequis PHP',
-        'php_extensions' => "Extensions PHP"
+        'php_extensions' => "Extensions PHP",
+        'title' => 'Prérequis PHP'
     ],
 
 
@@ -42,8 +46,8 @@ return [
      *
      */
     'permissions' => [
+        'checkPermissionAgain' => 'Vérifier les permissions',
         'title' => 'Permissions',
-        'checkPermissionAgain' => 'Vérifier les permissions'
     ],
 
 
@@ -53,10 +57,21 @@ return [
      *
      */
     'environment' => [
-        'title' => 'Paramètres d’environnement',
+        'application_admin_id' => "Identifiant de l'administrateur",
+        "application_admin_mail" => "Mail de l'administrateur",
+        "application_admin_password" => "Mot de passe de l'administrateur",
+        "application_admin_password_confirmation" => "Confirmation du mot de passe de l'administrateur",
+        'application_name' => "Nom",
+        'application_name_help' => "Affiché sur le site et utilisé pour envoyer mails et factures",
+        'crypting_key' => "Clé de cryptage",
+        "crypting_key_help" => "16 caractères alphanumériques",
+        'default_language' => "Langue par défaut", 
+        'errors' => 'Impossible d’enregistrer le fichier .env, il faut que vous le créiez manuellement.',
+        'init_crypting_vector' => "Vecteur d'initialisation de cryptage",
+        "init_crypting_vector_help" => "16 chiffres",
         'save' => 'Enregistrer .env',
         'success' => 'Votre fichier .env a été sauvegardé.',
-        'errors' => 'Impossible d’enregistrer le fichier .env, il faut que vous le créiez manuellement.',
+        'title' => "Paramètres de l'application",
     ],
 
     /**
@@ -93,8 +108,8 @@ return [
      *
      */
     'final' => [
-        'title' => 'Terminé',
-        'finished' => 'L’application a été installée avec succès.',
         'exit' => 'Cliquez ici pour quitter',
+        'finished' => 'L’application a été installée avec succès.',
+        'title' => 'Terminé',
     ],
 ];

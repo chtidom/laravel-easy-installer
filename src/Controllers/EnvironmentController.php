@@ -4,7 +4,7 @@ namespace Chtidom\LaravelEasyInstaller\Controllers;
 
 use Illuminate\Routing\Controller;
 use Chtidom\LaravelEasyInstaller\Helpers\EnvironmentManager;
-use Chtidom\LaravelEasyInstaller\Request\UpdateRequest;
+use Chtidom\LaravelEasyInstaller\Request\EnvironmentRequest;
 
 /**
  * Class EnvironmentController
@@ -31,18 +31,16 @@ class EnvironmentController extends Controller
      *
      * @return \Illuminate\View\View
      */
-    public function environment()
+    public function getScreen()
     {
-        $envConfig = $this->environmentManager->getEnvContent();
-
-        return view('installer::environment', compact('envConfig'));
+        return view('installer::environment');
     }
 
     /**
-     * @param UpdateRequest $request
+     * @param EnvironmentRequest $request
      * @return string
      */
-    public function save(UpdateRequest $request)
+    public function save(EnvironmentRequest $request)
     {
 
         $message = $this->environmentManager->saveFile($request);

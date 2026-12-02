@@ -26,7 +26,7 @@ class DatabaseController extends Controller
      *
      * @return \Illuminate\View\View
      */
-    public function database()
+    public function getScreen()
     {
         // Sometimes migration file and seed files may take more then 30 seconds so we are going to set it 0 that indicates
         // that there is no time limit for execution.

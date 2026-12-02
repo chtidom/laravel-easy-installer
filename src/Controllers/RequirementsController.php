@@ -26,7 +26,7 @@ class RequirementsController extends Controller
      *
      * @return \Illuminate\View\View
      */
-    public function requirements()
+    public function getScreen()
     {
         $phpSupportInfo = $this->requirements->checkPHPversion(
             config('installer.core.minPhpVersion')

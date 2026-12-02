@@ -12,7 +12,7 @@ class WelcomeController extends Controller
      * @return \Illuminate\View\View
      */
 
-    public function welcome()
+    public function getScreen()
     {
         return view('installer::welcome');
     }

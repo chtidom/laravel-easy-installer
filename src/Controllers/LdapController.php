@@ -2,23 +2,23 @@
 
 namespace Chtidom\LaravelEasyInstaller\Controllers;
 
+use Chtidom\LaravelEasyInstaller\Helpers\EnvironmentManager;
 use Illuminate\Routing\Controller;
-use Chtidom\LaravelEasyInstaller\Helpers\DatabaseManager;
 
 class LdapController extends Controller
 {
 
     /**
-     * @var DatabaseManager
+     * @var EnvironmentManager
      */
-    private $databaseManager;
+    protected $environmentManager;
 
     /**
-     * @param DatabaseManager $databaseManager
+     * @param EnvironmentManager $environmentManager
      */
-    public function __construct(DatabaseManager $databaseManager)
+    public function __construct(EnvironmentManager $environmentManager)
     {
-        $this->databaseManager = $databaseManager;
+        $this->environmentManager = $environmentManager;
     }
 
     /**
@@ -26,9 +26,8 @@ class LdapController extends Controller
      *
      * @return \Illuminate\View\View
      */
-    public function ldap()
+    public function getScreen()
     {
-        return redirect()->route('LaravelInstaller::final')
-                         ->with(['message' => $response]);
+        return view('installer::ldap');
     }
 }

@@ -76,49 +76,49 @@ return [
         [
             'key'       => 'welcome',
             'uri'       => '/',
-            'action'    => [WelcomeController::class, 'welcome'],
+            'action'    => [WelcomeController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-info',
             'tooltip'   => null
         ],
         [
             'key'       => 'requirements',
             'uri'       => 'requirements',
-            'action'    => [RequirementsController::class, 'requirements'],
+            'action'    => [RequirementsController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-list-check',
             'tooltip'   => 'requirements.title'
         ],
         [
             'key'       => 'permissions',
             'uri'       => 'permissions',
-            'action'    => [PermissionsController::class, 'permissions'],
+            'action'    => [PermissionsController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-pen-to-square',
             'tooltip'   => 'permissions.title'
         ],
         [
             'key'       => 'environment',
             'uri'       => 'environment',
-            'action'    => [EnvironmentController::class, 'environment'],
+            'action'    => [EnvironmentController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-house-laptop',
             'tooltip'   => 'environment.title'
         ],
         [
             'key'       => 'database',
             'uri'       => 'database',
-            'action'    => [DatabaseController::class, 'database'],
+            'action'    => [DatabaseController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-database',
             'tooltip'   => 'database.title'
         ],
         [
             'key'       => 'ldap',
             'uri'       => 'ldap',
-            'action'    => [LdapController::class, 'ldap'],
+            'action'    => [LdapController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-address-book',
             'tooltip'   => 'ldap.title'
         ],
         [
             'key'       => 'mail',
             'uri'       => 'mail',
-            'action'    => [MailController::class, 'mail'],
+            'action'    => [MailController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-envelopes-bulk',
             'tooltip'   => 'mail.title'
         ],

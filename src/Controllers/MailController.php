@@ -3,22 +3,22 @@
 namespace Chtidom\LaravelEasyInstaller\Controllers;
 
 use Illuminate\Routing\Controller;
-use Chtidom\LaravelEasyInstaller\Helpers\DatabaseManager;
+use Chtidom\LaravelEasyInstaller\Helpers\EnvironmentManager;
 
 class MailController extends Controller
 {
 
     /**
-     * @var DatabaseManager
+     * @var EnvironmentManager
      */
-    private $databaseManager;
+    protected $environmentManager;
 
     /**
-     * @param DatabaseManager $databaseManager
+     * @param EnvironmentManager $environmentManager
      */
-    public function __construct(DatabaseManager $databaseManager)
+    public function __construct(EnvironmentManager $environmentManager)
     {
-        $this->databaseManager = $databaseManager;
+        $this->environmentManager = $environmentManager;
     }
 
     /**
@@ -26,9 +26,8 @@ class MailController extends Controller
      *
      * @return \Illuminate\View\View
      */
-    public function mail()
+    public function getScreen()
     {
-        return redirect()->route('LaravelInstaller::final')
-                         ->with(['message' => $response]);
+        return view('installer::mail');
     }
 }
