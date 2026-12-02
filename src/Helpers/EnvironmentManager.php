@@ -4,6 +4,8 @@ namespace Chtidom\LaravelEasyInstaller\Helpers;
 
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
 
 class EnvironmentManager
 {
@@ -52,63 +54,50 @@ class EnvironmentManager
      */
     public function saveFile(Request $input)
     {
-
-        $message = trans('installer::messages.environment.success');
-
-        $env = $this->getEnvContent();
-        $dbName = $input->get('database');
-        $dbHost = $input->get('hostname');
-        $dbUsername = $input->get('username');
-        $dbPassword = $input->get('password');
-
-        $databaseSetting = 'DB_HOST=' . $dbHost . '
-                            DB_DATABASE=' . $dbName . '
-                            DB_USERNAME=' . $dbUsername . '
-                            DB_PASSWORD="' . $dbPassword . '"
-                            APP_URL="' . request()->getSchemeAndHttpHost() . '"
-                            ';
-
-        // @ignoreCodingStandard
-        $rows       = explode("\n", $env);
-        $unwanted   = "DB_HOST|DB_DATABASE|DB_USERNAME|DB_PASSWORD|APP_URL";
-        $cleanArray = preg_grep("/$unwanted/i", $rows, PREG_GREP_INVERT);
-
-        $cleanString = implode("\n", $cleanArray);
-
-
-        $env = $cleanString.$databaseSetting;
         try {
-            $dbh = new \PDO('mysql:host='.$dbHost, $dbUsername, $dbPassword);
+            $message = __('installer::messages.environment.success');
 
-            $dbh->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
+            $default_language = $input->get("default_language");
+            $application_name = $input->get('application_name');
+            $crypting_key = $input->get('crypting_key');
+            $init_crypting_vector = $input->get('init_crypting_vector');
+            $application_admin_id = $input->get('application_admin_id');
+            $application_admin_mail = $input->get('application_admin_mail');
+            $application_admin_password = $input->get('application_admin_password');
 
-            // First check if database exists
-            $stmt = $dbh->query('CREATE DATABASE IF NOT EXISTS `'.$dbName.'` CHARACTER SET utf8 COLLATE utf8_general_ci;');
-            // Save settings in session
-            $_SESSION['db_username'] = $dbUsername;
-            $_SESSION['db_password'] = $dbPassword;
-            $_SESSION['db_name']     = $dbName;
-            $_SESSION['db_host']     = $dbHost;
-            $_SESSION['db_success']  = true;
-            $message = 'Database settings correct';
+            // Cryptage du mdp
+            $ciphertext_raw = openssl_encrypt($application_admin_password, "AES-128-CTR", $crypting_key, OPENSSL_RAW_DATA, $init_crypting_vector);
+            $hmac = hash_hmac('sha256', $ciphertext_raw, $crypting_key, true);
+            $application_admin_password = base64_encode( $init_crypting_vector.$hmac.$ciphertext_raw );
+
+            $envSetting = [
+                'APP_NAME'          => Str::wrap($application_name, '"'),
+                'APP_LANGUAGE'      => Str::wrap($default_language, '"'),
+                'ADMIN_LOGIN'       => Str::wrap($application_admin_id, '"') ,
+                'ADMIN_EMAIL'       => Str::wrap($application_admin_mail, '"'),
+                'ADMIN_PASSWORD'    => Str::wrap($application_admin_password, '"')
+            ];
+            $env = $this->getEnvContent();
+            $rows       = explode(PHP_EOL, $env);
+            $unwanted   = "APP_NAME|APP_LANGUAGE|ADMIN_LOGIN|ADMIN_EMAIL|ADMIN_PASSWORD";
+            $cleanArray = preg_grep("/$unwanted/i", $rows, PREG_GREP_INVERT);
+            $cleanString = implode(PHP_EOL, $cleanArray);
+            $env = $cleanString.PHP_EOL.implode(PHP_EOL, array_map(
+                fn($key, $value) => "{$key}={$value}",
+                array_keys($envSetting),
+                array_values($envSetting)
+            ));
 
             try {
                 file_put_contents($this->envPath, $env);
+                $message = __('installer::messages.environment.success');
             } catch (Exception $e) {
-                $message = trans('installer::messages.environment.errors');
+                $message = __('installer::messages.environment.errors');
             }
 
-        return Reply::redirect(route('LaravelInstaller::requirements'), $message);
-
-
-        } catch (\PDOException $e) {
-            return Reply::error('DB Error: ' . $e->getMessage());
-
-
+            return Reply::redirect(route('LaravelInstaller::database'), $message);
         } catch (\Exception $e) {
-
-            return Reply::error('DB Error: ' . $e->getMessage());
-
+            return Reply::error('Env Error: ' . $e->getMessage());
         }
     }
 }

@@ -12,7 +12,7 @@
     <link href="{{ asset('installer/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('installer/css/style.css') }}" rel="stylesheet"/>
     <link href="{{ asset('installer/css/fontawesome/css/all.min.css') }}" rel="stylesheet"/>
-    
+    <link href="{{ asset('installer/css/toastr.min.css') }}" rel="stylesheet">
 
     @yield('style')
 

@@ -33,6 +33,7 @@ class EnvironmentRequest extends CoreRequest
             'application_admin_mail'                    => 'required|email',
             'application_admin_password'                => [
                 'required',
+                'min:8',
                 'regex:/[a-z]/',  // Must contain at least one lowercase letter
                 'regex:/[A-Z]/',  // Must contain at least one uppercase letter
                 'regex:/[0-9]/',  // Must contain at least one number
@@ -41,5 +42,17 @@ class EnvironmentRequest extends CoreRequest
             ]
         ];
     }
+
+    public function attributes()
+{
+    return [
+        'application_name' => __('installer::installer_messages.environment.application_name'),
+        'crypting_key'     => __('installer::installer_messages.environment.crypting_key'),
+        'init_crypting_vector' => __('installer::installer_messages.environment.init_crypting_vector'),
+        'application_admin_id' => __('installer::installer_messages.environment.application_admin_id'),
+        'application_admin_mail' => __('installer::installer_messages.environment.application_admin_mail'),
+        'application_admin_password' => __('installer::installer_messages.environment.application_admin_password'),
+    ];
+}
 
 }

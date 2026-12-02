@@ -58,9 +58,13 @@ return [
      */
     'environment' => [
         'application_admin_id' => "Identifiant de l'administrateur",
+        'application_admin_id_help' => 'Sera enregistré comme administrateur dans les bases de données CFMS & réservation',
         "application_admin_mail" => "Mail de l'administrateur",
+        "application_admin_mail_help" => "Doit être un mail valide",
         "application_admin_password" => "Mot de passe de l'administrateur",
         "application_admin_password_confirmation" => "Confirmation du mot de passe de l'administrateur",
+        "application_admin_password_help" => "Sera crypté dans le fichier de configuration par AES-128-CTR.<br>Le mot de passe doit contenir<ul><li>au moins 8 caractères</li><li>au moins une lettre minuscule</li>
+            <li>au moins une lettre majuscule</li><li>au moins un chiffre</li><li>au moins un symbole parmi @$!%*#?&^-</li></ul>",
         'application_name' => "Nom",
         'application_name_help' => "Affiché sur le site et utilisé pour envoyer mails et factures",
         'crypting_key' => "Clé de cryptage",

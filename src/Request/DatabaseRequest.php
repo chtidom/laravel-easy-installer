@@ -4,7 +4,7 @@ namespace Chtidom\LaravelEasyInstaller\Request;
 
 
 
-class UpdateRequest extends CoreRequest
+class DatabaseRequest extends CoreRequest
 {
     /**
      * Determine if the user is authorized to make this request.

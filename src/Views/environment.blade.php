@@ -3,6 +3,7 @@
 @section('title', trans('installer::installer_messages.environment.title'))
 @section('container')
     <form method="post" action="{{ route('LaravelInstaller::environmentSave') }}" id="env-form">
+        <div id="alert"></div>
         <div class="row">
             <div class="col-4 mb-3">
                 <label class="form-label required" for="default_language">
@@ -55,12 +56,14 @@
                     {{ trans('installer::installer_messages.environment.application_admin_id') }}
                 </label>
                 <input type="text" id="application_admin_id" name="application_admin_id" class="form-control">
+                <i class="help">{{ trans('installer::installer_messages.environment.application_admin_id_help') }}</i>
             </div>
             <div class="col mb-3">
                 <label class="form-label required" for="application_admin_mail">
                     {{ trans('installer::installer_messages.environment.application_admin_mail') }}
                 </label>
                 <input type="text" id="application_admin_mail" name="application_admin_mail" class="form-control">
+                <i class="help">{{ trans('installer::installer_messages.environment.application_admin_mail_help') }}</i>
             </div>
         </div>
 
@@ -70,6 +73,7 @@
                     {{ trans('installer::installer_messages.environment.application_admin_password') }}
                 </label>
                 <input type="password" id="application_admin_password" name="application_admin_password" class="form-control">
+                <i class="help">{!! trans('installer::installer_messages.environment.application_admin_password_help') !!}</i>
             </div>
             <div class="col mb-3">
                 <label class="form-label required" for="application_admin_password_confirmation">
@@ -94,7 +98,7 @@
                 type: "GET",
                 data: $("#env-form").serialize(),
                 container: "#env-form",
-                messagePosition: "inline"
+                messagePosition: "toastr"
             });
         }
 
