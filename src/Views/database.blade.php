@@ -4,15 +4,15 @@
 @section('container')
     <form method="post" action="{{ route('LaravelInstaller::environmentSave') }}" id="env-form">
         @csrf()
-        <div class="alert alert-danger">{{ trans('installer::installer_messages.database.warning') }}</div>
+        <div class="alert alert-warning">{{ trans('installer::installer_messages.database.warning') }}</div>
         <fieldset>
             <legend><button
                 type="button"
                 class="toggle btn btn-primary"
-                aria-expanded="false"
+                aria-expanded="true"
                 aria-controls="content_server"
                 >{{ trans('installer::installer_messages.database.server')}}</button></legend>
-            <div id="content_server" hidden>
+            <div id="content_server">
                 <div class="row">
                     <div class="col-4 mb-3">
                         <label class="form-label required" for="DB_HOST">
@@ -87,7 +87,7 @@
                         <label class="form-label required" for="DB_PASSWORD_confirmation">
                             {{ trans('installer::installer_messages.database.cfms_password_confirmation') }}
                         </label>
-                        <input type="text" id="DB_PASSWORD_confirmation" name="DB_PASSWORD_confirmation" class="form-control" value="{{ $screenData['DB_PASSWORD'] }}">
+                        <input type="password" id="DB_PASSWORD_confirmation" name="DB_PASSWORD_confirmation" class="form-control" value="{{ $screenData['DB_PASSWORD'] }}">
                     </div>
                 </div>
             </div>
@@ -128,11 +128,23 @@
                         <label class="form-label required" for="DB_PASSWORD_RESERVATION_confirmation">
                             {{ trans('installer::installer_messages.database.booked_password_confirmation') }}
                         </label>
-                        <input type="text" id="DB_PASSWORD_RESERVATION_confirmation" name="DB_PASSWORD_RESERVATION_confirmation" class="form-control" value="{{ $screenData['DB_PASSWORD_RESERVATION'] }}">
+                        <input type="password" id="DB_PASSWORD_RESERVATION_confirmation" name="DB_PASSWORD_RESERVATION_confirmation" class="form-control" value="{{ $screenData['DB_PASSWORD_RESERVATION'] }}">
                     </div>
                 </div>
             </div>
         </fieldset>
+
+        <div class="row mt-2">
+            <div class="col">
+                <div class="checkbox-container">
+                    <input type="hidden" name="FILL_DATABASE" value="0">
+                    <input type="checkbox" name="FILL_DATABASE" id="FILL_DATABASE" value="1">
+                    <label for="FILL_DATABASE">
+                       {{ trans('installer::installer_messages.database.fill_with_data') }}
+                    </label>
+                </div>
+            </div>
+        </div>
 
         <div class="modal-footer">
             <div class="buttons">

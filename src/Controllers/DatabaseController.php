@@ -49,6 +49,10 @@ class DatabaseController extends Controller
      */
     public function save(DatabaseRequest $request)
     {
+        // Modification du fichier env
+        $message = $this->environmentManager->saveFile($request, "database");
+        return $message;
+
         // Sometimes migration file and seed files may take more then 30 seconds so we are going to set it 0 that indicates
         // that there is no time limit for execution.
         set_time_limit(0);

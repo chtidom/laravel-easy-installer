@@ -47,7 +47,7 @@ class EnvironmentController extends Controller
      */
     public function save(EnvironmentRequest $request)
     {
-        $message = $this->environmentManager->saveFile($request);
+        $message = $this->environmentManager->saveFile($request, "environment");
         return $message;
     }
 

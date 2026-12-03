@@ -80,33 +80,56 @@ class EnvironmentManager
      * @param Request $input
      * @return string
      */
-    public function saveFile(Request $input)
+    public function saveFile(Request $input, $step = null)
     {
         try {
             $message = __('installer::messages.environment.success');
+            $envSetting = [];
+            $route = null;
+            $successMessage = "";
+            $errorMessage = "";
 
-            $default_language = $input->get("APP_LANGUAGE");
-            $application_name = $input->get('APP_NAME');
-            $crypting_key = $input->get('ENCRYPTION_KEY');
-            $init_crypting_vector = $input->get('ENCRYPTION_IV');
-            $application_admin_id = $input->get('ADMIN_LOGIN');
-            $application_admin_mail = $input->get('ADMIN_EMAIL');
-            $application_admin_password = $input->get('ADMIN_PASSWORD');
+            if ($step == "environment"){
+                $default_language = $input->get("APP_LANGUAGE");
+                $application_name = $input->get('APP_NAME');
+                $crypting_key = $input->get('ENCRYPTION_KEY');
+                $init_crypting_vector = $input->get('ENCRYPTION_IV');
+                $application_admin_id = $input->get('ADMIN_LOGIN');
+                $application_admin_mail = $input->get('ADMIN_EMAIL');
+                $application_admin_password = $input->get('ADMIN_PASSWORD');
 
-            // Cryptage du mdp
-            $ciphertext_raw = openssl_encrypt($application_admin_password, "AES-128-CTR", $crypting_key, OPENSSL_RAW_DATA, $init_crypting_vector);
-            $hmac = hash_hmac('sha256', $ciphertext_raw, $crypting_key, true);
-            $application_admin_password = base64_encode( $init_crypting_vector.$hmac.$ciphertext_raw );
+                // Cryptage du mdp
+                $ciphertext_raw = openssl_encrypt($application_admin_password, "AES-128-CTR", $crypting_key, OPENSSL_RAW_DATA, $init_crypting_vector);
+                $hmac = hash_hmac('sha256', $ciphertext_raw, $crypting_key, true);
+                $application_admin_password = base64_encode( $init_crypting_vector.$hmac.$ciphertext_raw );
 
-            $envSetting = [
-                'APP_NAME'       => $application_name,
-                'APP_LANGUAGE'   => $default_language,
-                'ADMIN_LOGIN'    => $application_admin_id,
-                'ADMIN_EMAIL'    => $application_admin_mail,
-                'ADMIN_PASSWORD' => $application_admin_password,
-                'ENCRYPTION_KEY' => $crypting_key,
-                'ENCRYPTION_IV'  => $init_crypting_vector,
-            ];
+                $envSetting = [
+                    'APP_NAME'       => $application_name,
+                    'APP_LANGUAGE'   => $default_language,
+                    'ADMIN_LOGIN'    => $application_admin_id,
+                    'ADMIN_EMAIL'    => $application_admin_mail,
+                    'ADMIN_PASSWORD' => $application_admin_password,
+                    'ENCRYPTION_KEY' => $crypting_key,
+                    'ENCRYPTION_IV'  => $init_crypting_vector
+                ];
+                $route = 'LaravelInstaller::database';
+                $successMessage = __('installer::messages.environment.success');
+                $errorMessage = __('installer::messages.environment.errors');
+            } elseif ($step == "database"){
+                $envSetting = [
+                    'DB_HOST'                   => $input->get("DB_HOST"),
+                    'DB_PORT'                   => $input->get("DB_PORT"),
+                    'DB_DATABASE'               => $input->get("DB_DATABASE"),
+                    'DB_USERNAME'               => $input->get("DB_USERNAME"),
+                    'DB_PASSWORD'               => $input->get("DB_PASSWORD"),
+                    'DB_DATABASE_RESERVATION'   => $input->get("DB_DATABASE_RESERVATION"),
+                    'DB_USERNAME_RESERVATION'   => $input->get("DB_USERNAME_RESERVATION"),
+                    'DB_PASSWORD_RESERVATION'   => $input->get("DB_PASSWORD_RESERVATION")
+                ];
+                $route = 'LaravelInstaller::ldap';
+                $successMessage = __('installer::messages.database.success');
+                $errorMessage = __('installer::messages.database.errors');
+            }
             $env    = $this->getEnvContent();
 
             foreach ($envSetting as $key => $value) {
@@ -123,12 +146,12 @@ class EnvironmentManager
 
             try {
                 file_put_contents($this->envPath, $env);
-                $message = __('installer::messages.environment.success');
+                $message = $successMessage;
             } catch (Exception $e) {
-                $message = __('installer::messages.environment.errors');
+                $message = $errorMessage." ".$e->getMessage();
             }
 
-            return Reply::redirect(route('LaravelInstaller::database'), $message);
+            return Reply::redirect(route($route), $message);
         } catch (\Exception $e) {
             return Reply::error('Env Error: ' . $e->getMessage());
         }
