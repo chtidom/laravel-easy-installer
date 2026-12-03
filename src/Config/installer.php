@@ -78,49 +78,56 @@ return [
             'uri'       => '/',
             'action'    => [WelcomeController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-info',
-            'tooltip'   => null
+            'tooltip'   => null,
+            'link'      => false,
         ],
         [
             'key'       => 'requirements',
             'uri'       => 'requirements',
             'action'    => [RequirementsController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-list-check',
-            'tooltip'   => 'requirements.title'
+            'tooltip'   => 'requirements.title',
+            'link'      => false,
         ],
         [
             'key'       => 'permissions',
             'uri'       => 'permissions',
             'action'    => [PermissionsController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-pen-to-square',
-            'tooltip'   => 'permissions.title'
+            'tooltip'   => 'permissions.title',
+            'link'      => false,
         ],
         [
             'key'       => 'environment',
             'uri'       => 'environment',
             'action'    => [EnvironmentController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-house-laptop',
-            'tooltip'   => 'environment.title'
+            'tooltip'   => 'environment.title',
+            'link'      => true,
         ],
         [
             'key'       => 'database',
             'uri'       => 'database',
             'action'    => [DatabaseController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-database',
-            'tooltip'   => 'database.title'
+            'tooltip'   => 'database.title',
+            'link'      => true,
         ],
         [
             'key'       => 'ldap',
             'uri'       => 'ldap',
             'action'    => [LdapController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-address-book',
-            'tooltip'   => 'ldap.title'
+            'tooltip'   => 'ldap.title',
+            'link'      => true,
         ],
         [
             'key'       => 'mail',
             'uri'       => 'mail',
             'action'    => [MailController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-envelopes-bulk',
-            'tooltip'   => 'mail.title'
+            'tooltip'   => 'mail.title',
+            'link'      => true,
         ],
 
         // ----- Vos étapes personnalisées : ajoutez simplement des entrées ici -----
@@ -146,6 +153,21 @@ return [
             'key'    => 'environmentSave',
             'uri'    => 'environment/save',
             'action' => [\Chtidom\LaravelEasyInstaller\Controllers\EnvironmentController::class, 'save'],
+        ],
+        [
+            'key'    => 'databaseSave',
+            'uri'    => 'database/save',
+            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\DatabaseController::class, 'save'],
+        ],
+        [
+            'key'    => 'ldapSave',
+            'uri'    => 'ldap/save',
+            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\LdapController::class, 'save'],
+        ],
+        [
+            'key'    => 'mailSave',
+            'uri'    => 'mail/save',
+            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\MailController::class, 'save'],
         ],
         [
             'key'    => 'final',

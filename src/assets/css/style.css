@@ -40,7 +40,7 @@ body {
 }
 
 .box {
-    min-width: 600px;
+    min-width: 900px;
     max-width: 100%;
     border-radius: 0 0 3px 3px;
     overflow: hidden;
@@ -571,4 +571,16 @@ label.required::after {
     position: relative;
     top: 0px;
     left: 0px;
+}
+
+button.toggle[aria-expanded="true"]::after {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    content: " \f150"; /* caret-square-up  */
+}
+
+button.toggle[aria-expanded="false"]::after {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    content: " \f151"; /* caret-square-down */
 }

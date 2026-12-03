@@ -2,9 +2,10 @@
 
 namespace Chtidom\LaravelEasyInstaller\Controllers;
 
-use Illuminate\Routing\Controller;
 use Chtidom\LaravelEasyInstaller\Helpers\DatabaseManager;
+use Chtidom\LaravelEasyInstaller\Helpers\EnvironmentManager;
 use Chtidom\LaravelEasyInstaller\Request\DatabaseRequest;
+use Illuminate\Routing\Controller;
 
 class DatabaseController extends Controller
 {
@@ -13,13 +14,18 @@ class DatabaseController extends Controller
      * @var DatabaseManager
      */
     private $databaseManager;
+     /**
+     * @var EnvironmentManager
+     */
+    protected $environmentManager;
 
     /**
      * @param DatabaseManager $databaseManager
      */
-    public function __construct(DatabaseManager $databaseManager)
+    public function __construct(DatabaseManager $databaseManager, EnvironmentManager $environmentManager)
     {
         $this->databaseManager = $databaseManager;
+        $this->environmentManager = $environmentManager;
     }
 
     /**
@@ -29,7 +35,12 @@ class DatabaseController extends Controller
      */
     public function getScreen()
     {
-        return view('installer::database');
+        $env        = $this->environmentManager->getEnvContent();
+        $rows       = explode(PHP_EOL, $env);
+        $wanted     = "DB_HOST|DB_PORT|DB_DATABASE|DB_USERNAME|DB_PASSWORD|DB_HOST_RESERVATION|DB_PORT_RESERVATION|DB_DATABASE_RESERVATION|DB_USERNAME_RESERVATION|DB_PASSWORD_RESERVATION";
+        $data       = preg_grep("/$wanted/i", $rows);
+        $screenData = $this->environmentManager->parseEnvSettings($data);
+        return view('installer::database', compact('screenData'));
     }
        
     /**

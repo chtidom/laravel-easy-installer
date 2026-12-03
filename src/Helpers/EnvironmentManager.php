@@ -46,6 +46,34 @@ class EnvironmentManager
         return file_get_contents($this->envPath);
     }
 
+    public function parseEnvSettings(array $lines): array
+    {
+        $envSetting = [];
+
+        foreach ($lines as $line) {
+            if (!preg_match('/^([A-Z0-9_]+)=(.*)$/', trim($line), $m)) {
+                continue;
+            }
+
+            $value = $m[2];
+
+            if (preg_match('/^"(.*)"$/', $value, $q)) {
+                // retire les guillemets et l'échappement
+                $value = preg_replace('/\\\\([\\\\"$])/', '$1', $q[1]);
+            }
+
+            $envSetting[$m[1]] = $value;
+        }
+
+        return $envSetting;
+    }
+
+    private function formatEnvValue(?string $value): string
+    {
+        // échappe \ " et $
+        return '"' . addcslashes($value ?? '', '\\"$') . '"';
+    }
+
     /**
      * Save the edited content to the file.
      *
@@ -57,13 +85,13 @@ class EnvironmentManager
         try {
             $message = __('installer::messages.environment.success');
 
-            $default_language = $input->get("default_language");
-            $application_name = $input->get('application_name');
-            $crypting_key = $input->get('crypting_key');
-            $init_crypting_vector = $input->get('init_crypting_vector');
-            $application_admin_id = $input->get('application_admin_id');
-            $application_admin_mail = $input->get('application_admin_mail');
-            $application_admin_password = $input->get('application_admin_password');
+            $default_language = $input->get("APP_LANGUAGE");
+            $application_name = $input->get('APP_NAME');
+            $crypting_key = $input->get('ENCRYPTION_KEY');
+            $init_crypting_vector = $input->get('ENCRYPTION_IV');
+            $application_admin_id = $input->get('ADMIN_LOGIN');
+            $application_admin_mail = $input->get('ADMIN_EMAIL');
+            $application_admin_password = $input->get('ADMIN_PASSWORD');
 
             // Cryptage du mdp
             $ciphertext_raw = openssl_encrypt($application_admin_password, "AES-128-CTR", $crypting_key, OPENSSL_RAW_DATA, $init_crypting_vector);
@@ -71,22 +99,27 @@ class EnvironmentManager
             $application_admin_password = base64_encode( $init_crypting_vector.$hmac.$ciphertext_raw );
 
             $envSetting = [
-                'APP_NAME'          => Str::wrap($application_name, '"'),
-                'APP_LANGUAGE'      => Str::wrap($default_language, '"'),
-                'ADMIN_LOGIN'       => Str::wrap($application_admin_id, '"') ,
-                'ADMIN_EMAIL'       => Str::wrap($application_admin_mail, '"'),
-                'ADMIN_PASSWORD'    => Str::wrap($application_admin_password, '"')
+                'APP_NAME'       => $application_name,
+                'APP_LANGUAGE'   => $default_language,
+                'ADMIN_LOGIN'    => $application_admin_id,
+                'ADMIN_EMAIL'    => $application_admin_mail,
+                'ADMIN_PASSWORD' => $application_admin_password,
+                'ENCRYPTION_KEY' => $crypting_key,
+                'ENCRYPTION_IV'  => $init_crypting_vector,
             ];
-            $env = $this->getEnvContent();
-            $rows       = explode(PHP_EOL, $env);
-            $unwanted   = "APP_NAME|APP_LANGUAGE|ADMIN_LOGIN|ADMIN_EMAIL|ADMIN_PASSWORD";
-            $cleanArray = preg_grep("/$unwanted/i", $rows, PREG_GREP_INVERT);
-            $cleanString = implode(PHP_EOL, $cleanArray);
-            $env = $cleanString.PHP_EOL.implode(PHP_EOL, array_map(
-                fn($key, $value) => "{$key}={$value}",
-                array_keys($envSetting),
-                array_values($envSetting)
-            ));
+            $env    = $this->getEnvContent();
+
+            foreach ($envSetting as $key => $value) {
+                $line    = $key . '=' . $this->formatEnvValue($value);
+                $pattern = '/^' . preg_quote($key, '/') . '=[^\r\n]*/m';
+
+                if (preg_match($pattern, $env)) {
+                    // callback : évite que les $ soient lus comme des références
+                    $env = preg_replace_callback($pattern, fn() => $line, $env);
+                } else {
+                    $env = rtrim($env) . PHP_EOL . $line . PHP_EOL;
+                }
+            }
 
             try {
                 file_put_contents($this->envPath, $env);

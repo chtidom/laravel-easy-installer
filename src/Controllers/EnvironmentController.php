@@ -33,7 +33,12 @@ class EnvironmentController extends Controller
      */
     public function getScreen()
     {
-        return view('installer::environment');
+        $env        = $this->environmentManager->getEnvContent();
+        $rows       = explode(PHP_EOL, $env);
+        $wanted     = "APP_NAME|APP_LANGUAGE|ADMIN_LOGIN|ADMIN_EMAIL|ADMIN_PASSWORD|ENCRYPTION_KEY|ENCRYPTION_IV";
+        $data       = preg_grep("/$wanted/i", $rows);
+        $screenData = $this->environmentManager->parseEnvSettings($data);
+        return view('installer::environment', compact('screenData'));
     }
 
     /**

@@ -1,36 +1,139 @@
 @extends('installer::layouts.master')
 
 @section('title', trans('installer::installer_messages.database.title'))
-@section('style')
-    <link href="{{ asset('installer/helpers/helper.css') }}" rel="stylesheet"/>
-@endsection
 @section('container')
     <form method="post" action="{{ route('LaravelInstaller::environmentSave') }}" id="env-form">
-        <div class="form-group">
-            <label class="col-sm-2 control-label">Hostname</label>
+        @csrf()
+        <div class="alert alert-danger">{{ trans('installer::installer_messages.database.warning') }}</div>
+        <fieldset>
+            <legend><button
+                type="button"
+                class="toggle btn btn-primary"
+                aria-expanded="false"
+                aria-controls="content_server"
+                >{{ trans('installer::installer_messages.database.server')}}</button></legend>
+            <div id="content_server" hidden>
+                <div class="row">
+                    <div class="col-4 mb-3">
+                        <label class="form-label required" for="DB_HOST">
+                            {{ trans('installer::installer_messages.database.host') }}
+                        </label>
+                        <input type="text" id="DB_HOST" name="DB_HOST" class="form-control" value="{{ $screenData['DB_HOST'] }}">
+                        <i class="help">{{ trans('installer::installer_messages.database.host_help') }}</i>
+                    </div>
 
-            <div class="col-sm-10">
-                <input type="text" name="hostname" class="form-control" >
+                    <div class="col-4 mb-3">
+                        <label class="form-label required" for="DB_PORT">
+                            {{ trans('installer::installer_messages.database.port') }}
+                        </label>
+                        <input type="text" id="DB_PORT" name="DB_PORT" class="form-control" value="{{ $screenData['DB_PORT'] }}">
+                        <i class="help">{{ trans('installer::installer_messages.database.port_help') }}</i>
+                    </div>
+                    <div class="col-4 mb-3">
+                        <label class="form-label required" for="db_admin">
+                            {{ trans('installer::installer_messages.database.admin') }}
+                        </label>
+                        <input type="text" id="db_admin" name="db_admin" class="form-control">
+                    </div>
+                </div>
+                <div class="row"> 
+                    <div class="col mb-3">
+                        <label class="form-label required" for="db_admin_password">
+                            {{ trans('installer::installer_messages.database.admin_password') }}
+                        </label>
+                        <input type="password" id="db_admin_password" name="db_admin_password" class="form-control">
+                    </div>
+                    <div class="col mb-3">
+                        <label class="form-label required" for="db_admin_password_confirmation">
+                            {{ trans('installer::installer_messages.database.admin_password_confirmation') }}
+                        </label>
+                        <input type="password" id="db_admin_password_confirmation" name="db_admin_password_confirmation" class="form-control">
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="form-group">
-            <label class="col-sm-2 control-label">Username</label>
-            <div class="col-sm-10">
-                <input type="text" name="username" class="form-control">
+        </fieldset>
+
+        <fieldset>
+            <legend><button
+                type="button"
+                class="toggle btn btn-primary"
+                aria-expanded="false"
+                aria-controls="content_cfms"
+                >{{ trans('installer::installer_messages.database.cfms')}}</button></legend>
+            <div id="content_cfms" hidden>
+                <div class="row">
+                    <div class="col mb-3">
+                        <label class="form-label required" for="DB_DATABASE">
+                            {{ trans('installer::installer_messages.database.cfms_db') }}
+                        </label>
+                        <input type="text" id="DB_DATABASE" name="DB_DATABASE" class="form-control" value="{{ $screenData['DB_DATABASE'] }}">
+                    </div>
+                    <div class="col mb-3">
+                        <label class="form-label required" for="DB_USERNAME">
+                            {{ trans('installer::installer_messages.database.cfms_username') }}
+                        </label>
+                        <input type="text" id="DB_USERNAME" name="DB_USERNAME" class="form-control" value="{{ $screenData['DB_USERNAME'] }}">
+                        <i class="help">{{ trans('installer::installer_messages.database.cfms_username_help') }}</i>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col mb-3">
+                        <label class="form-label required" for="DB_PASSWORD">
+                            {{ trans('installer::installer_messages.database.cfms_password') }}
+                        </label>
+                        <input type="password" id="DB_PASSWORD" name="DB_PASSWORD" class="form-control" value="{{ $screenData['DB_PASSWORD'] }}">
+                    </div>
+                    <div class="col mb-3">
+                        <label class="form-label required" for="DB_PASSWORD_confirmation">
+                            {{ trans('installer::installer_messages.database.cfms_password_confirmation') }}
+                        </label>
+                        <input type="text" id="DB_PASSWORD_confirmation" name="DB_PASSWORD_confirmation" class="form-control" value="{{ $screenData['DB_PASSWORD'] }}">
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="form-group">
-            <label  class="col-sm-2 control-label">Password</label>
-            <div class="col-sm-10">
-                <input type="password" class="form-control" name="password">
+        </fieldset>
+
+        <fieldset>
+            <legend><button
+                type="button"
+                class="toggle btn btn-primary"
+                aria-expanded="false"
+                aria-controls="content_booked"
+                >{{ trans('installer::installer_messages.database.booked')}}</button></legend>
+            <div id="content_booked" hidden>
+                <div class="row">
+                    <div class="col mb-3">
+                        <label class="form-label required" for="DB_DATABASE_RESERVATION">
+                            {{ trans('installer::installer_messages.database.booked_db') }}
+                        </label>
+                        <input type="text" id="DB_DATABASE_RESERVATION" name="DB_DATABASE_RESERVATION" class="form-control" value="{{ $screenData['DB_DATABASE_RESERVATION'] }}">
+
+                    </div>
+                    <div class="col mb-3">
+                        <label class="form-label required" for="DB_USERNAME_RESERVATION">
+                            {{ trans('installer::installer_messages.database.booked_username') }}
+                        </label>
+                        <input type="text" id="DB_USERNAME_RESERVATION" name="DB_USERNAME_RESERVATION" class="form-control" value="{{ $screenData['DB_USERNAME_RESERVATION'] }}">
+                        <i class="help">{{ trans('installer::installer_messages.database.booked_username_help') }}</i>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col mb-3">
+                        <label class="form-label required" for="DB_PASSWORD_RESERVATION">
+                            {{ trans('installer::installer_messages.database.booked_password') }}
+                        </label>
+                        <input type="password" id="DB_PASSWORD_RESERVATION" name="DB_PASSWORD_RESERVATION" class="form-control" value="{{ $screenData['DB_PASSWORD_RESERVATION'] }}">
+                    </div>
+                    <div class="col mb-3">
+                        <label class="form-label required" for="DB_PASSWORD_RESERVATION_confirmation">
+                            {{ trans('installer::installer_messages.database.booked_password_confirmation') }}
+                        </label>
+                        <input type="text" id="DB_PASSWORD_RESERVATION_confirmation" name="DB_PASSWORD_RESERVATION_confirmation" class="form-control" value="{{ $screenData['DB_PASSWORD_RESERVATION'] }}">
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="form-group">
-            <label class="col-sm-2 control-label">Database</label>
-            <div class="col-sm-10">
-                <input type="text" name="database" class="form-control">
-            </div>
-        </div>
+        </fieldset>
+
         <div class="modal-footer">
             <div class="buttons">
                 <a class="button" onclick="checkEnv();return false">
@@ -42,13 +145,28 @@
     <script>
         function checkEnv() {
             $.easyAjax({
-                url: "{!! route('LaravelInstaller::environmentSave') !!}",
-                type: "GET",
+                url: "{!! route('LaravelInstaller::databaseSave') !!}",
+                type: "POST",
                 data: $("#env-form").serialize(),
                 container: "#env-form",
                 messagePosition: "inline"
             });
         }
+
+        const boutons = document.querySelectorAll(".toggle");
+        boutons.forEach((bouton) => {
+            bouton.addEventListener("click", (event) => {
+                const cible = event.currentTarget; // le bouton qui porte .toggle
+                const id = cible.getAttribute("aria-controls");
+                console.log(id);
+
+                const contenu = document.querySelector("#" + id);
+                const ouvert = cible.getAttribute("aria-expanded") === "true";
+
+                cible.setAttribute("aria-expanded", String(!ouvert));
+                contenu.hidden = ouvert;
+            });
+        });
     </script>
 @stop
 @section('scripts')

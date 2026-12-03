@@ -8,6 +8,7 @@ return [
      *
      */
     
+    'compulsory_fields' => "Champs obligatoires",
     'english' => "Anglais",
     'finish' => 'Installer',
     'fix_the_errors' => 'Merci de corriger les erreurs et de cliquer sur',
@@ -84,7 +85,28 @@ return [
      *
      */
     'database' => [
-        'title' => 'Bases de données',
+        'admin'                         => "Administrateur du serveur",
+        'admin_password'                => "Mot de passe de l'administrateur du serveur",
+        'admin_password_confirmation'   => "Confirmation du mot de passe",
+        'booked'                        => "Booked",
+        'booked_db'                     => "Nom de la base de données",
+        'booked_password'               => "Mot de passe de l'utilisateur de la base de données",
+        'booked_password_confirmation'  => "Confirmation du mot de passe",
+        'booked_username'               => "Nom de l'utilisateur de la base de données",
+        'booked_username_help'          => "Eviter root (dangereux)",
+        'cfms'                          => "Application CFMS",
+        'cfms_db'                       => "Nom de la base de données",
+        'cfms_password'                 => "Mot de passe de l'utilisateur de la base de données",
+        'cfms_password_confirmation'    => "Confirmation du mot de passe",
+        'cfms_username'                 => "Nom de l'utilisateur de la base de données",
+        'cfms_username_help'            => "Eviter root (dangereux)",
+        'host'                          => "Hôte du serveur",
+        'host_help'                     => "Ex:localhost",
+        'port'                          => "Port du serveur",
+        'port_help'                     => "Ex:3306",
+        'server'                        => "Serveur",
+        'title'                         => 'Bases de données',
+        'warning'                       => "Assurez-vous de posséder l'accès administrateur de ce serveur"
     ],
 
     /**

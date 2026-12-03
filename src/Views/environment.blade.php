@@ -3,83 +3,86 @@
 @section('title', trans('installer::installer_messages.environment.title'))
 @section('container')
     <form method="post" action="{{ route('LaravelInstaller::environmentSave') }}" id="env-form">
+        @csrf()
         <div id="alert"></div>
         <div class="row">
             <div class="col-4 mb-3">
                 <label class="form-label required" for="default_language">
                     {{ trans('installer::installer_messages.environment.default_language') }}
                 </label>
-                <select id="default_language" name="default_language" class="form-control">
-                    <option value="fr">{{ trans('installer::installer_messages.french') }}</option>
-                    <option value="en">{{ trans('installer::installer_messages.english') }}</option>
+                <select id="APP_LANGUAGE" name="APP_LANGUAGE" class="form-control">
+                    <option value="fr" @if($screenData['APP_LANGUAGE'] == 'fr') selected @endif>{{ trans('installer::installer_messages.french') }}</option>
+                    <option value="en" @if($screenData['APP_LANGUAGE'] == 'en') selected @endif>{{ trans('installer::installer_messages.english') }}</option>
                 </select>
             </div>
 
             <div class="col-8 mb-3">
-                <label class="form-label required" for="application_name">
+                <label class="form-label required" for="APP_NAME">
                     {{ trans('installer::installer_messages.environment.application_name') }}
                 </label>
-                <input type="text" id="application_name" name="application_name" class="form-control">
+                <input type="text" id="APP_NAME" name="APP_NAME" class="form-control" value="{{ $screenData['APP_NAME'] }}">
                 <i class="help">{{ trans('installer::installer_messages.environment.application_name_help') }}</i>
             </div>
         </div>
 
-        <div class="mb-3">
-            <label class="form-label required" for="crypting_key">
-                {{ trans('installer::installer_messages.environment.crypting_key') }}
-            </label>
-            <div class="input-group">
-                <input type="text" id="crypting_key" name="crypting_key" class="form-control" aria-describedby="generate-key">
-                <button class="btn btn-secondary" type="button" id="generate-key" onclick="generateAlphaNum(16, 'crypting_key')">
-                    <i class="fa fa-key"></i> {{  trans('installer::installer_messages.generate') }}
-                </button>
+        <div class="row">
+            <div class="col mb-3">
+                <label class="form-label required" for="ENCRYPTION_KEY">
+                    {{ trans('installer::installer_messages.environment.crypting_key') }}
+                </label>
+                <div class="input-group">
+                    <input type="text" id="ENCRYPTION_KEY" name="ENCRYPTION_KEY" class="form-control" aria-describedby="generate-key" value="{{ $screenData['ENCRYPTION_KEY'] }}">
+                    <button class="btn btn-secondary" type="button" id="generate-key" onclick="generateAlphaNum(16, 'ENCRYPTION_KEY')">
+                        <i class="fa fa-key"></i> {{  trans('installer::installer_messages.generate') }}
+                    </button>
+                </div>
+                <i class="help">{{ trans('installer::installer_messages.environment.crypting_key_help') }}</i>
             </div>
-            <i class="help">{{ trans('installer::installer_messages.environment.crypting_key_help') }}</i>
-        </div>
 
-        <div class="mb-3">
-            <label class="form-label required" for="init_crypting_vector">
-                {{ trans('installer::installer_messages.environment.init_crypting_vector') }}
-            </label>
-            <div class="input-group">
-                <input type="text" id="init_crypting_vector" name="init_crypting_vector" class="form-control" aria-describedby="generate-vector">
-                <button class="btn btn-secondary" type="button" id="generate-vector" onclick="generateDigits(16, 'init_crypting_vector')">
-                    <i class="fa fa-key"></i> {{  trans('installer::installer_messages.generate') }}
-                </button>
+            <div class="col mb-3">
+                <label class="form-label required" for="ENCRYPTION_IV">
+                    {{ trans('installer::installer_messages.environment.init_crypting_vector') }}
+                </label>
+                <div class="input-group">
+                    <input type="text" id="ENCRYPTION_IV" name="ENCRYPTION_IV" class="form-control" aria-describedby="generate-vector" value="{{ $screenData['ENCRYPTION_IV'] }}">
+                    <button class="btn btn-secondary" type="button" id="generate-vector" onclick="generateDigits(16, 'ENCRYPTION_IV')">
+                        <i class="fa fa-key"></i> {{  trans('installer::installer_messages.generate') }}
+                    </button>
+                </div>
+                <i class="help">{{ trans('installer::installer_messages.environment.init_crypting_vector_help') }}</i>
             </div>
-            <i class="help">{{ trans('installer::installer_messages.environment.init_crypting_vector_help') }}</i>
         </div>
 
         <div class="row">
             <div class="col mb-3">
-                <label class="form-label required" for="application_admin_id">
+                <label class="form-label required" for="ADMIN_LOGIN">
                     {{ trans('installer::installer_messages.environment.application_admin_id') }}
                 </label>
-                <input type="text" id="application_admin_id" name="application_admin_id" class="form-control">
+                <input type="text" id="ADMIN_LOGIN" name="ADMIN_LOGIN" class="form-control" value="{{ $screenData['ADMIN_LOGIN'] }}">
                 <i class="help">{{ trans('installer::installer_messages.environment.application_admin_id_help') }}</i>
             </div>
             <div class="col mb-3">
-                <label class="form-label required" for="application_admin_mail">
+                <label class="form-label required" for="ADMIN_EMAIL">
                     {{ trans('installer::installer_messages.environment.application_admin_mail') }}
                 </label>
-                <input type="text" id="application_admin_mail" name="application_admin_mail" class="form-control">
+                <input type="text" id="ADMIN_EMAIL" name="ADMIN_EMAIL" class="form-control" value="{{ $screenData['ADMIN_EMAIL'] }}">
                 <i class="help">{{ trans('installer::installer_messages.environment.application_admin_mail_help') }}</i>
             </div>
         </div>
 
         <div class="row">
             <div class="col mb-3">
-                <label class="form-label required" for="application_admin_password">
+                <label class="form-label required" for="ADMIN_PASSWORD">
                     {{ trans('installer::installer_messages.environment.application_admin_password') }}
                 </label>
-                <input type="password" id="application_admin_password" name="application_admin_password" class="form-control">
+                <input type="password" id="ADMIN_PASSWORD" name="ADMIN_PASSWORD" class="form-control">
                 <i class="help">{!! trans('installer::installer_messages.environment.application_admin_password_help') !!}</i>
             </div>
             <div class="col mb-3">
-                <label class="form-label required" for="application_admin_password_confirmation">
+                <label class="form-label required" for="ADMIN_PASSWORD_confirmation">
                     {{ trans('installer::installer_messages.environment.application_admin_password_confirmation') }}
                 </label>
-                <input type="password" id="application_admin_password_confirmation" name="application_admin_password_confirmation" class="form-control">
+                <input type="password" id="ADMIN_PASSWORD_confirmation" name="ADMIN_PASSWORD_confirmation" class="form-control">
             </div>
         </div>
 
@@ -91,11 +94,12 @@
             </div>
         </div>
     </form>
+    <label class="required">{{ trans('installer::installer_messages.compulsory_fields') }}</label>
     <script>
         function checkEnv() {
             $.easyAjax({
                 url: "{!! route('LaravelInstaller::environmentSave') !!}",
-                type: "GET",
+                type: "POST",
                 data: $("#env-form").serialize(),
                 container: "#env-form",
                 messagePosition: "toastr"
@@ -137,8 +141,10 @@
             document.getElementById(targetId).value = digits;
         }
 
-        generateAlphaNum(16, 'crypting_key');
-        generateDigits(16, 'init_crypting_vector');
+        @if (empty($screenData["ENCRYPTION_KEY"]))
+        generateAlphaNum(16, 'ENCRYPTION_KEY');
+        generateDigits(16, 'ENCRYPTION_IV');
+        @endif
     </script>
 @endsection
 @section('scripts')

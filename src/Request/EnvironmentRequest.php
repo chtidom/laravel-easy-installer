@@ -25,13 +25,13 @@ class EnvironmentRequest extends CoreRequest
     public function rules()
     {
         return [
-            'default_language'                          => 'required',
-            'application_name'                          => 'required',
-            'crypting_key'                              => 'required|regex:/^[A-Za-z0-9]{16}$/',
-            'init_crypting_vector'                      => 'required|regex:/^[0-9]{16}$/',
-            'application_admin_id'                      => 'required|string|min:3',
-            'application_admin_mail'                    => 'required|email',
-            'application_admin_password'                => [
+            'APP_LANGUAGE'      => 'required',
+            'APP_NAME'          => 'required',
+            'ENCRYPTION_KEY'    => 'required|regex:/^[A-Za-z0-9]{16}$/',
+            'ENCRYPTION_IV'     => 'required|regex:/^[0-9]{16}$/',
+            'ADMIN_LOGIN'       => 'required|string|min:3',
+            'ADMIN_EMAIL'       => 'required|email',
+            'ADMIN_PASSWORD'    => [
                 'required',
                 'min:8',
                 'regex:/[a-z]/',  // Must contain at least one lowercase letter
@@ -44,15 +44,15 @@ class EnvironmentRequest extends CoreRequest
     }
 
     public function attributes()
-{
-    return [
-        'application_name' => __('installer::installer_messages.environment.application_name'),
-        'crypting_key'     => __('installer::installer_messages.environment.crypting_key'),
-        'init_crypting_vector' => __('installer::installer_messages.environment.init_crypting_vector'),
-        'application_admin_id' => __('installer::installer_messages.environment.application_admin_id'),
-        'application_admin_mail' => __('installer::installer_messages.environment.application_admin_mail'),
-        'application_admin_password' => __('installer::installer_messages.environment.application_admin_password'),
-    ];
-}
+    {
+        return [
+            'APP_NAME'          => __('installer::installer_messages.environment.application_name'),
+            'ENCRYPTION_KEY'    => __('installer::installer_messages.environment.crypting_key'),
+            'ENCRYPTION_IV'     => __('installer::installer_messages.environment.init_crypting_vector'),
+            'ADMIN_LOGIN'       => __('installer::installer_messages.environment.application_admin_id'),
+            'ADMIN_EMAIL'       => __('installer::installer_messages.environment.application_admin_mail'),
+            'ADMIN_PASSWORD'    => __('installer::installer_messages.environment.application_admin_password'),
+        ];
+    }
 
 }
