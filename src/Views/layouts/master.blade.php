@@ -57,4 +57,13 @@
 </div>
 </body>
 @yield('scripts')
+<script src="{{ asset('installer/js/jQuery-2.2.0.min.js') }}"></script>
+<script src="{{ asset('installer/helpers/helper.js')}}"></script>
+<script>
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+</script>
 </html>

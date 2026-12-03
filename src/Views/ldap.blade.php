@@ -1,36 +1,74 @@
 @extends('installer::layouts.master')
 
 @section('title', trans('installer::installer_messages.ldap.title'))
-@section('style')
-    <link href="{{ asset('installer/helpers/helper.css') }}" rel="stylesheet"/>
-@endsection
 @section('container')
     <form method="post" action="{{ route('LaravelInstaller::environmentSave') }}" id="env-form">
-        <div class="form-group">
-            <label class="col-sm-2 control-label">Hostname</label>
+        @csrf()
+        <div class="row">
+            <div class="col-3 mb-3">
+                <label class="form-label required" for="LDAP_HOST">
+                    {{ trans('installer::installer_messages.ldap.host') }}
+                </label>
+                <input type="text" id="LDAP_HOST" name="LDAP_HOST" class="form-control" value="{{ $screenData['LDAP_HOST'] }}">
+            </div>
+            <div class="col-3 mb-3">
+                <label class="form-label required" for="LDAP_PORT">
+                    {{ trans('installer::installer_messages.ldap.port') }}
+                </label>
+                <input type="number" id="LDAP_PORT" name="LDAP_PORT" class="form-control" value="{{ $screenData['LDAP_PORT'] }}">
+            </div>
+            <div class="col-3 mb-3">
+                <label class="form-label required" for="LDAP_PROTOCOL">
+                    {{ trans('installer::installer_messages.ldap.protocol') }}
+                </label>
+                <select id="LDAP_PROTOCOL" name="LDAP_PROTOCOL" class="form-control">
+                    <option value="ldap" @if($screenData['LDAP_PROTOCOL'] == 'ldap') selected @endif>LDAP</option>
+                    <option value="ldaps" @if($screenData['LDAP_PROTOCOL'] == 'ldaps') selected @endif>LDAPS</option>
+                </select>
+            </div>
+            <div class="col-3 mb-3">
+                <label class="form-label required" for="LDAP_PROTOCOL_VERSION">
+                    {{ trans('installer::installer_messages.ldap.version') }}
+                </label>
+                <input type="number" id="LDAP_PROTOCOL_VERSION" name="LDAP_PROTOCOL_VERSION" class="form-control" value="{{ $screenData['LDAP_PROTOCOL_VERSION'] }}">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col mb-3">
+                <label class="form-label" for="LDAP_GROUP">
+                    {{ trans('installer::installer_messages.ldap.group') }}
+                </label>
+                <input type="text" id="LDAP_GROUP" name="LDAP_GROUP" class="form-control" value="{{ $screenData['LDAP_GROUP'] }}">
+            </div>
+            <div class="col mb-3">
+                <label class="form-label required" for="LDAP_BASE_NAME">
+                    {{ trans('installer::installer_messages.ldap.basename') }}
+                </label>
+                <input type="text" id="LDAP_BASE_NAME" name="LDAP_BASE_NAME" class="form-control" value="{{ $screenData['LDAP_BASE_NAME'] }}">
+            </div>
+        </div>
+        <div class="alert alert-warning">{{ trans('installer::installer_messages.ldap.admin_username_help') }}</div>
+        <div class="row">
+            <div class="col-4 mb-3">
+                <label class="form-label" for="LDAP_ADMIN_USERNAME">
+                    {{ trans('installer::installer_messages.ldap.admin_username') }}
+                </label>
+                <input type="text" id="LDAP_ADMIN_USERNAME" name="LDAP_ADMIN_USERNAME" class="form-control" value="{{ $screenData['LDAP_ADMIN_USERNAME'] }}">
+            </div>
+            <div class="col-4 mb-3">
+                <label class="form-label" for="LDAP_ADMIN_PASSWORD">
+                    {{ trans('installer::installer_messages.ldap.admin_password') }}
+                </label>
+                <input type="text" id="LDAP_ADMIN_PASSWORD" name="LDAP_ADMIN_PASSWORD" class="form-control" value="{{ $screenData['LDAP_ADMIN_PASSWORD'] }}">
+            </div>
+            <div class="col-4 mb-3">
+                <label class="form-label" for="LDAP_ADMIN_PASSWORD_confirmation">
+                    {{ trans('installer::installer_messages.ldap.admin_password_confirmation') }}
+                </label>
+                <input type="text" id="LDAP_ADMIN_PASSWORD_confirmation" name="LDAP_ADMIN_PASSWORD_confirmation" class="form-control" value="{{ $screenData['LDAP_ADMIN_PASSWORD'] }}">
+            </div>
+        </div>
 
-            <div class="col-sm-10">
-                <input type="text" name="hostname" class="form-control" >
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="col-sm-2 control-label">Username</label>
-            <div class="col-sm-10">
-                <input type="text" name="username" class="form-control">
-            </div>
-        </div>
-        <div class="form-group">
-            <label  class="col-sm-2 control-label">Password</label>
-            <div class="col-sm-10">
-                <input type="password" class="form-control" name="password">
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="col-sm-2 control-label">Database</label>
-            <div class="col-sm-10">
-                <input type="text" name="database" class="form-control">
-            </div>
-        </div>
         <div class="modal-footer">
             <div class="buttons">
                 <a class="button" onclick="checkEnv();return false">
@@ -38,27 +76,20 @@
                 </a>
             </div>
         </div>
-    </form>
+        <label class="required">{{ trans('installer::installer_messages.compulsory_fields') }}</label>
+    </form> 
+@endsection
+
+@section('scripts')
     <script>
         function checkEnv() {
             $.easyAjax({
-                url: "{!! route('LaravelInstaller::environmentSave') !!}",
-                type: "GET",
+                url: "{!! route('LaravelInstaller::ldapSave') !!}",
+                type: "POST",
                 data: $("#env-form").serialize(),
                 container: "#env-form",
                 messagePosition: "inline"
             });
         }
-    </script>
-@stop
-@section('scripts')
-    <script src="{{ asset('installer/js/jQuery-2.2.0.min.js') }}"></script>
-    <script src="{{ asset('installer/helpers/helper.js')}}"></script>
-    <script>
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-    </script>
+    </script> 
 @endsection

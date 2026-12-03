@@ -2,7 +2,7 @@
 
 @section('title', trans('installer::installer_messages.database.title'))
 @section('container')
-    <form method="post" action="{{ route('LaravelInstaller::environmentSave') }}" id="env-form">
+    <form method="post" action="{{ route('LaravelInstaller::databaseSave') }}" id="env-form">
         @csrf()
         <div class="alert alert-warning">{{ trans('installer::installer_messages.database.warning') }}</div>
         <fieldset>
@@ -26,7 +26,7 @@
                         <label class="form-label required" for="DB_PORT">
                             {{ trans('installer::installer_messages.database.port') }}
                         </label>
-                        <input type="text" id="DB_PORT" name="DB_PORT" class="form-control" value="{{ $screenData['DB_PORT'] }}">
+                        <input type="number" id="DB_PORT" name="DB_PORT" class="form-control" value="{{ $screenData['DB_PORT'] }}">
                         <i class="help">{{ trans('installer::installer_messages.database.port_help') }}</i>
                     </div>
                     <div class="col-4 mb-3">
@@ -154,6 +154,10 @@
             </div>
         </div>
     </form>
+    <label class="required">{{ trans('installer::installer_messages.compulsory_fields') }}</label>
+@endsection
+
+@section('scripts')
     <script>
         function checkEnv() {
             $.easyAjax({
@@ -178,17 +182,6 @@
                 cible.setAttribute("aria-expanded", String(!ouvert));
                 contenu.hidden = ouvert;
             });
-        });
-    </script>
-@stop
-@section('scripts')
-    <script src="{{ asset('installer/js/jQuery-2.2.0.min.js') }}"></script>
-    <script src="{{ asset('installer/helpers/helper.js')}}"></script>
-    <script>
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
         });
     </script>
 @endsection

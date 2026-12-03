@@ -118,7 +118,17 @@ return [
      *
      */
     'ldap' => [
-        'title' => 'Serveur LDAP',
+        'admin_password'                => "Mot de passe de l'administrateur",
+        'admin_password_confirmation'   => "Confirmation du mot de passe",
+        'admin_username'                => "Nom de l'administrateur",
+        'admin_username_help'           => "Laisser vide les champs suivants pour autoriser les appels anonymes",
+        'basename'                      => 'Nom de base',
+        'group'                         => 'Groupe',
+        'host'                          => "Adresse du serveur",
+        'port'                          => "Port du serveur",
+        'protocol'                      => "Protocole",
+        'title'                         => 'Serveur LDAP',
+        'version'                       => 'Version du protocole'
     ],
 
     /**

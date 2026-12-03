@@ -95,6 +95,9 @@
         </div>
     </form>
     <label class="required">{{ trans('installer::installer_messages.compulsory_fields') }}</label>
+@endsection
+
+@section('scripts')
     <script>
         function checkEnv() {
             $.easyAjax({
@@ -145,16 +148,5 @@
         generateAlphaNum(16, 'ENCRYPTION_KEY');
         generateDigits(16, 'ENCRYPTION_IV');
         @endif
-    </script>
-@endsection
-@section('scripts')
-    <script src="{{ asset('installer/js/jQuery-2.2.0.min.js') }}"></script>
-    <script src="{{ asset('installer/helpers/helper.js')}}"></script>
-    <script>
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
     </script>
 @endsection

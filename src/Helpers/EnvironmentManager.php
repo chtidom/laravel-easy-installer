@@ -129,6 +129,20 @@ class EnvironmentManager
                 $route = 'LaravelInstaller::ldap';
                 $successMessage = __('installer::messages.database.success');
                 $errorMessage = __('installer::messages.database.errors');
+            } elseif ($step == "ldap"){
+                $envSetting = [
+                    'LDAP_HOST'             => $input->get("LDAP_HOST"),
+                    'LDAP_PORT'             => $input->get("LDAP_PORT"),
+                    'LDAP_PROTOCOL'         => $input->get("LDAP_PROTOCOL"),
+                    'LDAP_PROTOCOL_VERSION' => $input->get("LDAP_PROTOCOL_VERSION"),
+                    'LDAP_BASE_NAME'        => $input->get("LDAP_BASE_NAME"),
+                    'LDAP_GROUP'            => $input->get("LDAP_GROUP"),
+                    'LDAP_ADMIN_USERNAME'   => $input->get("LDAP_ADMIN_USERNAME"),
+                    'LDAP_ADMIN_PASSWORD'   => $input->get("LDAP_ADMIN_PASSWORD")
+                ];
+                $route = 'LaravelInstaller::mail';
+                $successMessage = __('installer::messages.ldap.success');
+                $errorMessage = __('installer::messages.ldap.errors');
             }
             $env    = $this->getEnvContent();
 
