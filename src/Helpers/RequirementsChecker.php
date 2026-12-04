@@ -5,7 +5,7 @@ namespace Chtidom\LaravelEasyInstaller\Helpers;
 class RequirementsChecker
 {
 
-    private $_minPhpVersion = '7.1.0';
+    private $_minPhpVersion = '8.3.0';
 
     /**
      * Check for the server requirements.

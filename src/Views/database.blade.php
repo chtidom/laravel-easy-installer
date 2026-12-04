@@ -168,20 +168,5 @@
                 messagePosition: "inline"
             });
         }
-
-        const boutons = document.querySelectorAll(".toggle");
-        boutons.forEach((bouton) => {
-            bouton.addEventListener("click", (event) => {
-                const cible = event.currentTarget; // le bouton qui porte .toggle
-                const id = cible.getAttribute("aria-controls");
-                console.log(id);
-
-                const contenu = document.querySelector("#" + id);
-                const ouvert = cible.getAttribute("aria-expanded") === "true";
-
-                cible.setAttribute("aria-expanded", String(!ouvert));
-                contenu.hidden = ouvert;
-            });
-        });
     </script>
 @endsection

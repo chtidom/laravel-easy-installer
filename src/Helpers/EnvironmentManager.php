@@ -2,6 +2,7 @@
 
 namespace Chtidom\LaravelEasyInstaller\Helpers;
 
+use Chtidom\LaravelEasyInstaller\Helpers\MenusHelper;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -112,9 +113,30 @@ class EnvironmentManager
                     'ENCRYPTION_KEY' => $crypting_key,
                     'ENCRYPTION_IV'  => $init_crypting_vector
                 ];
-                $route = 'LaravelInstaller::database';
+
+                MenusHelper::complete('environment');
+                $route = 'LaravelInstaller::settings';
                 $successMessage = __('installer::messages.environment.success');
                 $errorMessage = __('installer::messages.environment.errors');
+            } elseif ($step == "settings"){
+                $envSetting = [
+                    'SHOW_DISABLED_MENUS'           => $input->get("SHOW_DISABLED_MENUS"),
+                    'TRANSACTION_INTERVAL'          => $input->get("TRANSACTION_INTERVAL"),
+                    'TIME_TO_SELECT_CREDIT'         => $input->get("TIME_TO_SELECT_CREDIT"),
+                    'DELAY_BEFORE_LOGOUT'           => $input->get("DELAY_BEFORE_LOGOUT"),
+                    'TIMELAPSE_START'               => $input->get("TIMELAPSE_START"),
+                    'TIMELAPSE_END'                 => $input->get("TIMELAPSE_END"),
+                    'TIMELAPSE_REDUCTION_FACTOR'    => $input->get("TIMELAPSE_REDUCTION_FACTOR"),
+                    'DELAY_START'                   => $input->get("DELAY_START"),
+                    'DELAY_REDUCTION_FACTOR'        => $input->get("DELAY_REDUCTION_FACTOR"),
+                    'BILLING_MODE'                  => $input->get("BILLING_MODE"),
+                    'RESERVATION_DEFAULT_LANGUAGE'  => $input->get("RESERVATION_DEFAULT_LANGUAGE"),
+                    'RESERVATION_DEFAULT_TIMEZONE'  => $input->get("RESERVATION_DEFAULT_TIMEZONE"),
+                ];
+                MenusHelper::complete('settings');
+                $route = 'LaravelInstaller::database';
+                $successMessage = __('installer::messages.settings.success');
+                $errorMessage = __('installer::messages.settings.errors');
             } elseif ($step == "database"){
                 $envSetting = [
                     'DB_HOST'                   => $input->get("DB_HOST"),

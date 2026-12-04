@@ -81,6 +81,34 @@ return [
 
     /**
      *
+     * Settings page translations.
+     *
+     */
+    'settings' => [
+        'billing_min_booking' => "Durée minimum d'une réservation",
+        'billing_mode' => "Mode de facturation",
+        'billing_mode_consumption' => "Consommation",
+        'billing_mode_reservation' => "Réservation",
+        'delay_min_tariff' => "Etiquette prix réduit après durée",
+        'delay_reduction_factor' => "Facteur de réduction",
+        'delay_reduction_factor_help' => "Le montant sera divisé par",
+        'delay_start' => "Durée donnant droit au prix réduit",
+        'reduced_prices' => "L'application est fournie avec 2 \"étiquettes\" de prix réduits. La première pour le travail de nuit et le week-end, la seconde après une durée.",
+        'reservation_default_language' => "Langue par défaut",
+        'reservation_default_timezone' => "Fuseau horaire par défaut",
+        'show_disabled_menus' => "Afficher les menus désactivés ?",
+        'timelapse_end' => "Fin de la période à prix réduit",
+        'timelapse_end_help' => "Finit tous les jours ouvrés à",
+        'timelapse_reduction_factor' => "Facteur de réduction",
+        'timelapse_reduction_factor_help' => "Le montant sera divisé par",
+        'timelapse_start' => "Début de la période à prix réduit",
+        'timelapse_start_help' => "Commence tous les jours ouvrés à",
+        "timelapse_tariff" => "Etiquette période à tarif réduit",
+        'title' => "Réglages de l'application",
+    ],
+
+    /**
+     *
      * Database page translations.
      *
      */
@@ -88,7 +116,7 @@ return [
         'admin'                         => "Administrateur du serveur",
         'admin_password'                => "Mot de passe de l'administrateur du serveur",
         'admin_password_confirmation'   => "Confirmation du mot de passe",
-        'booked'                        => "Booked",
+        'booked'                        => "Application Booked",
         'booked_db'                     => "Nom de la base de données",
         'booked_password'               => "Mot de passe de l'utilisateur de la base de données",
         'booked_password_confirmation'  => "Confirmation du mot de passe",

@@ -26,20 +26,36 @@
             <h1 class="header__title">@yield('title')</h1>
         </div>
         <ul class="step">
-            @foreach (config('installer.steps', []) as $step)
+            @foreach (config('installer.steps', []) as $key => $step)
+                @php 
+                $showLink = !empty($step["showLink"]) && ($step["showLink"] === true || (is_array($step["showLink"]) && \Chtidom\LaravelEasyInstaller\Helpers\MenusHelper::isLinkable($step["key"])));
+                $txt = trans("installer::installer_messages.".$step['tooltip']);
+                @endphp
                 <li class="step__divider"></li>
                 <li class="step__item {{ isActive('LaravelInstaller::' . $step['key']) }} {{ !empty($step['tooltip']) ? 'has-tooltip' : '' }}">
-                    @if (!empty($step["link"]) && $step["link"])
-                    <a href="{{ route('LaravelInstaller::'.$step['uri']) }}" class="text-decoration-none">
+                    @if ($showLink)
+                    <a href="{{ route('LaravelInstaller::'.$step['uri']) }}" class="text-decoration-none position-relative d-inline-block">
                     @endif
+                    
                     <i class="step__icon {{ $step['icon'] ?? '' }}"></i>
-                     @if (!empty($step["link"]) && $step["link"])
+
+                    @if ($key)
+                    @if (\Chtidom\LaravelEasyInstaller\Helpers\MenusHelper::isCompleted($step["key"]))
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
+                    <i class="fa-solid  fa-square-check success"></i>
+                    </span>
+                    @else
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    <i class="fa-solid fa-circle-xmark danger"></i>
+                    </span>
+                    @endif
+                    @endif
+                    
+                    @if ($showLink)
                     </a>
                     @endif
+
                     @if (!empty($step['tooltip']))
-                    @php 
-                    $txt = trans("installer::installer_messages.".$step['tooltip']);
-                    @endphp
                     <span class="tooltiptext">{{ $txt }}</span>
                     @endif
                 </li>

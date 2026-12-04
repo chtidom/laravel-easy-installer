@@ -2,7 +2,7 @@
 
 namespace Chtidom\LaravelEasyInstaller\Controllers;
 
-use App\Http\Requests;
+use Chtidom\LaravelEasyInstaller\Helpers\MenusHelper;
 use Illuminate\Routing\Controller;
 use Chtidom\LaravelEasyInstaller\Helpers\PermissionsChecker;
 
@@ -32,6 +32,10 @@ class PermissionsController extends Controller
         $permissions = $this->permissions->check(
             config('installer.permissions')
         );
+
+        if (!isset($permissions['errors'])){
+            MenusHelper::complete('permissions');
+        }
 
         return view('installer::permissions', compact('permissions'));
     }

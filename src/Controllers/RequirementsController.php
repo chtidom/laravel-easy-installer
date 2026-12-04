@@ -2,8 +2,9 @@
 
 namespace Chtidom\LaravelEasyInstaller\Controllers;
 
-use Illuminate\Routing\Controller;
+use Chtidom\LaravelEasyInstaller\Helpers\MenusHelper;
 use Chtidom\LaravelEasyInstaller\Helpers\RequirementsChecker;
+use Illuminate\Routing\Controller;
 
 class RequirementsController extends Controller
 {
@@ -35,6 +36,10 @@ class RequirementsController extends Controller
         $requirements = $this->requirements->check(
             config('installer.requirements')
         );
+
+        if (!isset($requirements['errors']) && $phpSupportInfo['supported'] == 'success') {
+            MenusHelper::complete('requirements');
+        }
 
         return view('installer::requirements', compact('requirements', 'phpSupportInfo'));
     }

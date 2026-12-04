@@ -6,6 +6,7 @@ use Chtidom\LaravelEasyInstaller\Controllers\LdapController;
 use Chtidom\LaravelEasyInstaller\Controllers\MailController;
 use Chtidom\LaravelEasyInstaller\Controllers\PermissionsController;
 use Chtidom\LaravelEasyInstaller\Controllers\RequirementsController;
+use Chtidom\LaravelEasyInstaller\Controllers\SettingsController;
 use Chtidom\LaravelEasyInstaller\Controllers\WelcomeController;
 
 return [
@@ -79,7 +80,7 @@ return [
             'action'    => [WelcomeController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-info',
             'tooltip'   => null,
-            'link'      => false,
+            'showLink'  => false,
         ],
         [
             'key'       => 'requirements',
@@ -87,7 +88,7 @@ return [
             'action'    => [RequirementsController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-list-check',
             'tooltip'   => 'requirements.title',
-            'link'      => false,
+            'showLink'  => true,
         ],
         [
             'key'       => 'permissions',
@@ -95,7 +96,9 @@ return [
             'action'    => [PermissionsController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-pen-to-square',
             'tooltip'   => 'permissions.title',
-            'link'      => false,
+            'showLink'  => [
+                'requirements',
+            ]
         ],
         [
             'key'       => 'environment',
@@ -103,7 +106,22 @@ return [
             'action'    => [EnvironmentController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-house-laptop',
             'tooltip'   => 'environment.title',
-            'link'      => true,
+            'showLink'  => [
+                'requirements',
+                'permissions'
+            ]
+        ],
+        [
+            'key'       => 'settings',
+            'uri'       => 'settings',
+            'action'    => [SettingsController::class, 'getScreen'],
+            'icon'      => 'fa-solid fa-gears',
+            'tooltip'   => 'settings.title',
+            'showLink'  => [
+                'requirements',
+                'permissions',
+                'environment'
+            ]
         ],
         [
             'key'       => 'database',
@@ -111,7 +129,12 @@ return [
             'action'    => [DatabaseController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-database',
             'tooltip'   => 'database.title',
-            'link'      => true,
+            'showLink'  => [
+                'requirements',
+                'permissions',
+                'environment',
+                'settings'
+            ]
         ],
         [
             'key'       => 'ldap',
@@ -119,7 +142,12 @@ return [
             'action'    => [LdapController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-address-book',
             'tooltip'   => 'ldap.title',
-            'link'      => true,
+            'showLink'  => [
+                'requirements',
+                'permissions',
+                'environment',
+                'settings'
+            ]
         ],
         [
             'key'       => 'mail',
@@ -127,7 +155,12 @@ return [
             'action'    => [MailController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-envelopes-bulk',
             'tooltip'   => 'mail.title',
-            'link'      => true,
+            'showLink'  => [
+                'requirements',
+                'permissions',
+                'environment',
+                'settings'
+            ]
         ],
 
         // ----- Vos étapes personnalisées : ajoutez simplement des entrées ici -----
@@ -153,6 +186,11 @@ return [
             'key'    => 'environmentSave',
             'uri'    => 'environment/save',
             'action' => [\Chtidom\LaravelEasyInstaller\Controllers\EnvironmentController::class, 'save'],
+        ],
+        [
+            'key'    => 'settingsSave',
+            'uri'    => 'settings/save',
+            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\SettingsController::class, 'save'],
         ],
         [
             'key'    => 'databaseSave',
