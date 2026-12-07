@@ -16,7 +16,7 @@ Route::group([
 
     // Routes annexes (soumissions, finalisation, etc.)
     foreach (config('installer.extra_routes', []) as $route) {
-        $method = $route['method'] ?? 'get';
+        $method = $route['method'] ?? (str_ends_with($route['key'], 'Save') ? 'post' : 'get');
         $r = Route::{$method}($route['uri'], $route['action'])->name($route['key']);
 
         if (! empty($route['middleware'])) {
