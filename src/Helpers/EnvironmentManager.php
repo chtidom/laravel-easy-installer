@@ -148,6 +148,7 @@ class EnvironmentManager
                     'DB_USERNAME_RESERVATION'   => $input->get("DB_USERNAME_RESERVATION"),
                     'DB_PASSWORD_RESERVATION'   => $input->get("DB_PASSWORD_RESERVATION")
                 ];
+                MenusHelper::complete('database');
                 $route = 'LaravelInstaller::ldap';
                 $successMessage = __('installer::messages.database.success');
                 $errorMessage = __('installer::messages.database.errors');
@@ -162,6 +163,7 @@ class EnvironmentManager
                     'LDAP_ADMIN_USERNAME'   => $input->get("LDAP_ADMIN_USERNAME"),
                     'LDAP_ADMIN_PASSWORD'   => $input->get("LDAP_ADMIN_PASSWORD")
                 ];
+                MenusHelper::complete('ldap');
                 $route = 'LaravelInstaller::mail';
                 $successMessage = __('installer::messages.ldap.success');
                 $errorMessage = __('installer::messages.ldap.errors');

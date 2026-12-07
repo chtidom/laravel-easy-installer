@@ -1,6 +1,23 @@
 @extends('installer::layouts.master')
 
 @section('title', trans('installer::installer_messages.settings.title'))
+
+@section("style")
+<style>
+/* Quand le switch est coché (Réservation) */
+.d-flex:has(#BILLING_MODE:checked) label[for="BILLING_MODE"]:last-child {
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+/* Quand il est décoché (Consommation) */
+.d-flex:has(#BILLING_MODE:not(:checked)) label[for="BILLING_MODE"]:first-child {
+    color: #0d6efd;
+    font-weight: 600;
+}
+</style>
+@endsection
+
 @section('container')
     <form method="post" action="{{ route('LaravelInstaller::environmentSave') }}" id="env-form">
         @csrf()
@@ -127,9 +144,9 @@
             <legend><button
                 type="button"
                 class="toggle btn btn-primary"
-                aria-expanded="true"
+                aria-expanded="false"
                 aria-controls="content_booked"
-                >{{ trans('installer::installer_messages.database.booked')}}</legend>
+                >{{ trans('installer::installer_messages.database.booked')}}</button></legend>
             <div id="content_booked" hidden>
                 <div class="row">
                     <div class="col-4 mb-3">
@@ -160,19 +177,19 @@
             <legend><button
                 type="button"
                 class="toggle btn btn-primary"
-                aria-expanded="true"
+                aria-expanded="false"
                 aria-controls="content_java_client"
-                >{{ trans('installer::installer_messages.settings.java_client.title')}}</legend>
+                >{{ trans('installer::installer_messages.settings.java_client.title')}}</button></legend>
             <div id="content_java_client" hidden>
                 <div class="row">
                     <div class="col-4 mb-3">
-                        <label class="form-label" for="TRANSACTION_INTERAVL">
+                        <label class="form-label" for="TRANSACTION_INTERVAL">
                             {{ trans('installer::installer_messages.settings.java_client.transaction_interval') }}
                         </label>
                         <div class="input-group">
-                            <input type="number" id="TRANSACTION_INTERAVL" name="TRANSACTION_INTERAVL" class="form-control" value="{{ $screenData['TRANSACTION_INTERAVL'] }}">
+                            <input type="number" id="TRANSACTION_INTERVAL" name="TRANSACTION_INTERVAL" class="form-control" value="{{ $screenData['TRANSACTION_INTERVAL'] }}">
                         </div>
-                        <i class="help">{{ trans('installer::installer_messages.settings.java_clienttransaction_interval') }}</i>
+                        <i class="help">{{ trans('installer::installer_messages.settings.java_client.transaction_interval_help') }}</i>
                     </div>
 
                     <div class="col-4 mb-3">

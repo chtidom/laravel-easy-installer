@@ -93,6 +93,15 @@ return [
         'delay_reduction_factor' => "Facteur de réduction",
         'delay_reduction_factor_help' => "Le montant sera divisé par",
         'delay_start' => "Durée donnant droit au prix réduit",
+        "java_client" => [
+            "delay_before_logout" => "Délai entre 2 sessions (s)",
+            "delay_before_logout_help" => "2 sessions ouvertes dans ce laps de temps seront identiques",
+            "time_to_select_credit" => "Temps accordé pour choisir ses crédits (s)",
+            "time_to_select_credit_help" => "Temps après lequel le client coupera la session",
+            "title" => "Client Java",
+            "transaction_interval" => "Durée d'une transaction (min)",
+            "transaction_interval_help" => "Intervalle entre 2 connexions à l'API CFMS",
+        ],
         'reduced_prices' => "L'application est fournie avec 2 \"étiquettes\" de prix réduits. La première pour le travail de nuit et le week-end, la seconde après une durée.",
         'reservation_default_language' => "Langue par défaut",
         'reservation_default_timezone' => "Fuseau horaire par défaut",
@@ -165,7 +174,23 @@ return [
      *
      */
     'mail' => [
+        'admin_help' => "Laisser vide les champs suivants pour autoriser la connexion anonyme",
+        'debug_to' => "Email de debug envoyé à",
+        'debug_to_help' => "Notamment les résultats des crons",
+        "encryption" => "Cryptage",
+        'from_address' => "Adresse de l'envoyeur",
+        'from_name' => "Nom de l'envoyeur",
+        'from_name_help' => "Si vide, le nom de l'application sera utilisé",
+        'host' => "Hôte",
+        'host_help' => "",
+        'mailer' => 'Service de mail',
+        'mailer_help' => 'ex: smtp',
+        "password" => "Mot de passe",
+        'password_confirmation' => "Confirmation du mot de passe",
+        'port' => "Port",
+        'port_help' => "ex: 1025",
         'title' => 'Serveur mail',
+        'username' => "Nom de l'utilisateur",
     ],
 
 
