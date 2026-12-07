@@ -167,6 +167,22 @@ class EnvironmentManager
                 $route = 'LaravelInstaller::mail';
                 $successMessage = __('installer::messages.ldap.success');
                 $errorMessage = __('installer::messages.ldap.errors');
+            } elseif ($step == "mail"){
+                $envSetting = [
+                    'MAIL_MAILER'       => $input->get("MAIL_MAILER"),
+                    'MAIL_HOST'         => $input->get("MAIL_HOST"),
+                    'MAIL_PORT'         => $input->get("MAIL_PORT"),
+                    'MAIL_FROM_ADDRESS' => $input->get("MAIL_FROM_ADDRESS"),
+                    'MAIL_FROM_NAME'    => $input->get("MAIL_FROM_NAME"),
+                    'MAIL_DEBUG_TO'     => $input->get("MAIL_DEBUG_TO"),
+                    'MAIL_USERNAME'     => $input->get("MAIL_USERNAME"),
+                    'MAIL_PASSWORD'     => $input->get("MAIL_PASSWORD"),
+                    'MAIL_ENCRYPTION'   => $input->get("MAIL_ENCRYPTION")
+                ];
+                MenusHelper::complete('mail');
+                $route = 'LaravelInstaller::final';
+                $successMessage = __('installer::messages.mail.success');
+                $errorMessage = __('installer::messages.mail.errors');
             }
             $env    = $this->getEnvContent();
 

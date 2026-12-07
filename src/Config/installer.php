@@ -186,31 +186,37 @@ return [
             'key'    => 'environmentSave',
             'uri'    => 'environment/save',
             'action' => [\Chtidom\LaravelEasyInstaller\Controllers\EnvironmentController::class, 'save'],
+            'method' => "post"
         ],
         [
             'key'    => 'settingsSave',
             'uri'    => 'settings/save',
             'action' => [\Chtidom\LaravelEasyInstaller\Controllers\SettingsController::class, 'save'],
+            'method' => "post"
         ],
         [
             'key'    => 'databaseSave',
             'uri'    => 'database/save',
             'action' => [\Chtidom\LaravelEasyInstaller\Controllers\DatabaseController::class, 'save'],
+            'method' => "post"
         ],
         [
             'key'    => 'ldapSave',
             'uri'    => 'ldap/save',
             'action' => [\Chtidom\LaravelEasyInstaller\Controllers\LdapController::class, 'save'],
+            'method' => "post"
         ],
         [
             'key'    => 'mailSave',
             'uri'    => 'mail/save',
             'action' => [\Chtidom\LaravelEasyInstaller\Controllers\MailController::class, 'save'],
+            'method' => "post"
         ],
         [
             'key'    => 'final',
             'uri'    => 'final',
             'action' => [\Chtidom\LaravelEasyInstaller\Controllers\FinalController::class, 'finish'],
+            'method' => "get"
         ],
     ],
 ];
