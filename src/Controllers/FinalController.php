@@ -2,8 +2,9 @@
 
 namespace Chtidom\LaravelEasyInstaller\Controllers;
 
-use Illuminate\Routing\Controller;
 use Chtidom\LaravelEasyInstaller\Helpers\InstalledFileManager;
+use Chtidom\LaravelEasyInstaller\Helpers\MenusHelper;
+use Illuminate\Routing\Controller;
 
 class FinalController extends Controller
 {
@@ -15,8 +16,18 @@ class FinalController extends Controller
      */
     public function finish(InstalledFileManager $fileManager)
     {
-        $fileManager->update();
+        $finished = true;
+        foreach (config('installer.steps', []) as $index => $step) {
+            if(!$index) continue;
+            if (!MenusHelper::isCompleted($step["key"])) {
+                $finished = false;
+            }
+        }
+        if ($finished) {
+            $fileManager->create();
+            return view('installer::finished');
+        }
 
-        return view('installer::finished');
+        
     }
 }

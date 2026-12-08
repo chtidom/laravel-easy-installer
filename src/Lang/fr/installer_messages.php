@@ -8,6 +8,7 @@ return [
      *
      */
     
+    'check' => 'Vérifier la connexion',
     'compulsory_fields' => "Champs obligatoires",
     'english' => "Anglais",
     'finish' => 'Installer',
@@ -145,6 +146,7 @@ return [
         'port_help'                     => "Ex:3306",
         'server'                        => "Serveur",
         'success'                       => 'Votre fichier .env a été sauvegardé.',
+        "test_not_possible"             => "Test impossible",
         'title'                         => 'Bases de données',
         'warning'                       => "Assurez-vous de posséder l'accès administrateur de ce serveur"
     ],
@@ -160,10 +162,13 @@ return [
         'admin_username'                => "Nom de l'administrateur",
         'admin_username_help'           => "Laisser vide les champs suivants pour autoriser les appels anonymes",
         'basename'                      => 'Nom de base',
+        'fill_in_all_required_fields'   => "Merci de remplir tous les champs obligatoires",
         'group'                         => 'Groupe',
         'host'                          => "Adresse du serveur",
+        "ignore_certificat"             => "Ne pas vérifier les certificats TLS ?",
         'port'                          => "Port du serveur",
         'protocol'                      => "Protocole",
+        "test_not_possible"             => "Test impossible",
         'title'                         => 'Serveur LDAP',
         'version'                       => 'Version du protocole'
     ],

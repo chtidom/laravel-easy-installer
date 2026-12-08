@@ -5,8 +5,7 @@ namespace Chtidom\LaravelEasyInstaller\Helpers;
 use Chtidom\LaravelEasyInstaller\Helpers\MenusHelper;
 use Exception;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
-
+use Illuminate\Encryption\Encrypter;
 
 class EnvironmentManager
 {
@@ -105,8 +104,11 @@ class EnvironmentManager
                 $application_admin_password = base64_encode( $init_crypting_vector.$hmac.$ciphertext_raw );
 
                 $envSetting = [
+                    'FQDN_CFMS'      => $_SERVER["HTTP_ORIGIN"],
+                    'HTTP_PROTOCOL'  => $_SERVER["REQUEST_SCHEME"],
                     'APP_NAME'       => $application_name,
                     'APP_LANGUAGE'   => $default_language,
+                    'APP_KEY'        => 'base64:' . base64_encode(Encrypter::generateKey(config('app.cipher'))),
                     'ADMIN_LOGIN'    => $application_admin_id,
                     'ADMIN_EMAIL'    => $application_admin_mail,
                     'ADMIN_PASSWORD' => $application_admin_password,
@@ -144,6 +146,8 @@ class EnvironmentManager
                     'DB_DATABASE'               => $input->get("DB_DATABASE"),
                     'DB_USERNAME'               => $input->get("DB_USERNAME"),
                     'DB_PASSWORD'               => $input->get("DB_PASSWORD"),
+                    'DB_HOST_RESERVATION'       => $input->get("DB_HOST"),
+                    'DB_PORT_RESERVATION'       => $input->get("DB_PORT"),
                     'DB_DATABASE_RESERVATION'   => $input->get("DB_DATABASE_RESERVATION"),
                     'DB_USERNAME_RESERVATION'   => $input->get("DB_USERNAME_RESERVATION"),
                     'DB_PASSWORD_RESERVATION'   => $input->get("DB_PASSWORD_RESERVATION")

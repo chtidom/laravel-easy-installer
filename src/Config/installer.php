@@ -201,9 +201,21 @@ return [
             'method' => "post"
         ],
         [
+            'key'    => 'databaseTest',
+            'uri'    => 'database/test',
+            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\DatabaseController::class, 'test'],
+            'method' => "post"
+        ],
+        [
             'key'    => 'ldapSave',
             'uri'    => 'ldap/save',
             'action' => [\Chtidom\LaravelEasyInstaller\Controllers\LdapController::class, 'save'],
+            'method' => "post"
+        ],
+         [
+            'key'    => 'ldapTest',
+            'uri'    => 'ldap/test',
+            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\LdapController::class, 'test'],
             'method' => "post"
         ],
         [

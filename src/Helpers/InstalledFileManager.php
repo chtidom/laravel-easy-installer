@@ -12,16 +12,6 @@ class InstalledFileManager
      */
     public function create()
     {
-        file_put_contents(storage_path('installed'), '');
-    }
-
-    /**
-     * Update installed file.
-     *
-     * @return int
-     */
-    public function update()
-    {
-        return $this->create();
+        file_put_contents(storage_path('installed'), date("Y-m-d H:i:s"));
     }
 }

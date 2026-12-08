@@ -146,6 +146,12 @@
             </div>
         </div>
 
+        <div class="float-left">
+            <a class="btn btn-success" onclick="checkConnexion();return false">
+                {{ trans('installer::installer_messages.check') }}
+            </a>
+        </div>
+
         <div class="modal-footer">
             <div class="buttons">
                 <a class="button" onclick="checkEnv();return false">
@@ -160,12 +166,35 @@
 @section('scripts')
     <script>
         function checkEnv() {
+            var data = $("#env-form").serialize();
+            console.log({data});
             $.easyAjax({
                 url: "{!! route('LaravelInstaller::databaseSave') !!}",
                 type: "POST",
-                data: $("#env-form").serialize(),
+                data: data,
                 container: "#env-form",
                 messagePosition: "inline"
+            });
+        }
+
+        function checkConnexion() {
+            var host  = $('#DB_HOST').val();
+            var port  = $('#DB_PORT').val();
+            var admin = $('#db_admin').val();
+
+            toastr.options = { positionClass: 'toast-center-center' };
+
+            if (!host || !port || !admin) {
+                $.showToastr("{{ trans('installer::installer_messages.database.test_not_possible') }}", "error");
+                return; // sans ça l'appel part quand même
+            }
+
+            $.easyAjax({
+                type: 'POST',
+                dataType: 'json',
+                url: "{!! route('LaravelInstaller::databaseTest') !!}",
+                data: $("#env-form").serialize(),
+                messagePosition: "toastr"
             });
         }
     </script>
