@@ -15,7 +15,7 @@
 
     @if ( ! isset($requirements['errors']) && $phpSupportInfo['supported'] == 'success')
         <div class="buttons">
-            <a class="button" href="{{ route('LaravelInstaller::permissions') }}">
+            <a class="btn btn-primary" href="{{ route('LaravelInstaller::permissions') }}">
                 {{ trans('installer::installer_messages.next') }}
             </a>
         </div>

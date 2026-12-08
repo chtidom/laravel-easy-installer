@@ -2,41 +2,71 @@
 
 namespace Chtidom\LaravelEasyInstaller\Helpers;
 
+use Chtidom\LaravelEasyInstaller\Jobs\CreateDatabasesJob;
+use Chtidom\LaravelEasyInstaller\Request\DatabaseRequest;
 use Exception;
-use Illuminate\Database\SQLiteConnection;
-use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\DB;
 
 class DatabaseManager
 {
-
     /**
-     * Migrate and seed the database.
+     * Creates the databases.
      *
      * @return array
      */
-    public function migrateAndSeed()
-    {
-        $this->sqlite();
-        return $this->migrate();
-    }
-
-    /**
-     * Run the migration and call the seeder.
-     *
-     * @return array
-     */
-    private function migrate()
+    public function createDatabasesAndSeed(DatabaseRequest $request)
     {
         try {
-            Artisan::call('migrate:fresh', ["--force" => true, '--schema-path' => 'do not run schema path']);
+            if ((CreateDatabasesJob::progress()['state'] ?? '') === 'running') {
+                return response()->json(['status' => 'fail', 'message' => 'Un traitement est déjà en cours.'], 409);
+            }
+            $dir = base_path('database/install');
+            $databases = [
+                [
+                    'label'    => 'CFMS',
+                    'name'     => $request->DB_DATABASE,
+                    'user'     => $request->DB_USERNAME,
+                    'password' => $request->DB_PASSWORD,
+                    'schema'   => "$dir/cfms_accounting.sql",
+                    'data'     => [
+                        "$dir/cfms_accounting_data.sql",
+                        "$dir/cfms_accounting_admin.sql"
+                    ],
+                    'fill'     => "$dir/cfms_accounting_test_data.sql",
+                ],
+                [
+                    'label'    => 'Réservation',
+                    'name'     => $request->DB_DATABASE_RESERVATION,
+                    'user'     => $request->DB_USERNAME_RESERVATION,
+                    'password' => $request->DB_PASSWORD_RESERVATION,
+                    'schema'   => "$dir/cfms_reservation.sql",
+                    'data'     => [
+                        "$dir/cfms_reservation_data.sql",
+                        "$dir/cfms_reservation_admin.sql"
+                    ],
+                    'fill'     => "$dir/cfms_reservation_test_data.sql",
+                ],
+            ];
+
+            // Évite que le polling voie un état "idle" entre la réponse et le démarrage du job
+            CreateDatabasesJob::report('running', 'Démarrage…', 0);
+            CreateDatabasesJob::dispatchAfterResponse(
+                [
+                    'host'     => $request->DB_HOST,
+                    'port'     => (int) $request->DB_PORT,
+                    'user'     => $request->db_admin,
+                    'password' => (string) $request->db_admin_password,
+                ],
+                $databases,
+                $request->input('FILL_DATABASE') === '1'
+            );
+
+            return response()->json(['status' => 'success', 'message' => 'Traitement lancé']);
         } catch (Exception $e) {
             return $this->response($e->getMessage());
         }
-
-        return $this->seed();
     }
+
+    
 
     /**
      * Seed the database.
@@ -45,13 +75,8 @@ class DatabaseManager
      */
     private function seed()
     {
-        try {
-            Artisan::call('db:seed');
-        } catch (Exception $e) {
-            return $this->response($e->getMessage());
-        }
 
-        return $this->response(trans('installer::installer_messages.final.finished'), 'success');
+        return $this->response(trans('installer::installer_messages.database.seeded'), 'success');
     }
 
     /**
@@ -67,19 +92,5 @@ class DatabaseManager
             'status' => $status,
             'message' => $message
         );
-    }
-
-    /**
-     * check database type. If SQLite, then create the database file.
-     */
-    private function sqlite()
-    {
-        if (DB::connection() instanceof SQLiteConnection) {
-            $database = DB::connection()->getDatabaseName();
-            if (!file_exists($database)) {
-                touch($database);
-                DB::reconnect(Config::get('database.default'));
-            }
-        }
     }
 }

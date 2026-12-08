@@ -4,7 +4,9 @@ namespace Chtidom\LaravelEasyInstaller\Controllers;
 
 use Chtidom\LaravelEasyInstaller\Helpers\DatabaseManager;
 use Chtidom\LaravelEasyInstaller\Helpers\EnvironmentManager;
+use Chtidom\LaravelEasyInstaller\Jobs\CreateDatabasesJob;
 use Chtidom\LaravelEasyInstaller\Request\DatabaseRequest;
+use Chtidom\LaravelEasyInstaller\Request\DatabaseTestRequest;
 use Illuminate\Routing\Controller;
 use PDO;
 
@@ -51,18 +53,30 @@ class DatabaseController extends Controller
     public function save(DatabaseRequest $request)
     {
         // Modification du fichier env
-        $message = $this->environmentManager->saveFile($request, "database");
-        return $message;
+        return $this->environmentManager->saveFile($request, "database");
+    }
 
+    public function createDatabases(DatabaseRequest $request) 
+    {
         // Sometimes migration file and seed files may take more then 30 seconds so we are going to set it 0 that indicates
         // that there is no time limit for execution.
         set_time_limit(0);
-        $response = $this->databaseManager->migrateAndSeed($request);
-        return $response;
-        
+        $response = $this->databaseManager->createDatabasesAndSeed($request);
+        return $response;   
     }
 
-    public function test(DatabaseRequest $request)
+    public function databasesStatus()
+    {
+        return response()->json(CreateDatabasesJob::progress());
+    }
+
+    public function databasesReset()
+    {
+        CreateDatabasesJob::forget();
+        return response()->json(['status' => 'success']);
+    }
+
+    public function test(DatabaseTestRequest $request)
     {
         // 1. Connexion avec le compte administrateur
         try {
@@ -106,7 +120,10 @@ class DatabaseController extends Controller
         if (!$canAdmin) {
             $needed = $missing ?: ['GRANT OPTION'];
             $warnings[] = 'Privilèges globaux manquants pour ce compte : ' . implode(', ', $needed) . '.';
+        } else {
+            $lines[] = "Privilèges OK";
         }
+
 
         // 3. Bases et utilisateurs déjà présents (informatif)
         $dbNames = array_filter([

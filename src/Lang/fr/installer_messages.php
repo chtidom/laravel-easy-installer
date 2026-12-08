@@ -123,8 +123,8 @@ return [
      *
      */
     'database' => [
-        'admin'                         => "Administrateur du serveur",
-        'admin_password'                => "Mot de passe de l'administrateur du serveur",
+        'admin'                         => "Administrateur",
+        'admin_password'                => "Mot de passe de l'administrateur",
         'admin_password_confirmation'   => "Confirmation du mot de passe",
         'booked'                        => "Application Booked",
         'booked_db'                     => "Nom de la base de données",
@@ -138,15 +138,17 @@ return [
         'cfms_password_confirmation'    => "Confirmation du mot de passe",
         'cfms_username'                 => "Nom de l'utilisateur de la base de données",
         'cfms_username_help'            => "Eviter root (dangereux)",
+        'created'                       => "Les bases de données ont été créées",
         'errors'                        => 'Impossible d’enregistrer le fichier .env, il faut que vous le modifiez manuellement.',
         'fill_with_data'                => "Remplir les bases de données avec un jeu de test",
-        'host'                          => "Hôte du serveur",
+        'host'                          => "Hôte",
         'host_help'                     => "Ex:localhost",
-        'port'                          => "Port du serveur",
+        'port'                          => "Port",
         'port_help'                     => "Ex:3306",
+        "seeded"                        => "Les bases de données ont été remplies avec le jeu de test",
         'server'                        => "Serveur",
         'success'                       => 'Votre fichier .env a été sauvegardé.',
-        "test_not_possible"             => "Test impossible",
+        "test_not_possible"             => "Test impossible sans l'intégralité des données serveur",
         'title'                         => 'Bases de données',
         'warning'                       => "Assurez-vous de posséder l'accès administrateur de ce serveur"
     ],

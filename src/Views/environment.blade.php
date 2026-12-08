@@ -88,7 +88,7 @@
 
         <div class="modal-footer">
             <div class="buttons">
-                <a class="button" onclick="checkEnv();return false">
+                <a class="btn btn-primary" onclick="checkEnv();return false">
                     {{ trans('installer::installer_messages.next') }}
                 </a>
             </div>

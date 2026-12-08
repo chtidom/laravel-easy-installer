@@ -4,6 +4,6 @@
 @section('container')
     <p class="paragraph" style="text-align: center;">{!! trans('installer::installer_messages.welcome.message') !!}</p>
     <div class="buttons">
-        <a href="{{ route('LaravelInstaller::requirements') }}" class="button">{{ trans('installer::installer_messages.next') }}</a>
+        <a href="{{ route('LaravelInstaller::requirements') }}" class="btn btn-primary">{{ trans('installer::installer_messages.next') }}</a>
     </div>
 @endsection

@@ -207,6 +207,24 @@ return [
             'method' => "post"
         ],
         [
+            'key'    => 'databaseCreate',
+            'uri'    => 'database/create',
+            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\DatabaseController::class, 'createDatabases'],
+            'method' => "post"
+        ],
+        [
+            'key'    => 'databaseStatus',
+            'uri'    => 'database/status',
+            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\DatabaseController::class, 'databasesStatus'],
+            'method' => "get"
+        ],
+        [
+            'key'    => 'databaseReset',
+            'uri'    => 'database/reset',
+            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\DatabaseController::class, 'databasesReset'],
+            'method' => "post"
+        ],
+        [
             'key'    => 'ldapSave',
             'uri'    => 'ldap/save',
             'action' => [\Chtidom\LaravelEasyInstaller\Controllers\LdapController::class, 'save'],

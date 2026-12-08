@@ -44,6 +44,7 @@ class DatabaseRequest extends CoreRequest
                 'required',
                 'confirmed'
             ],
+            'FILL_DATABASE'     => 'nullable|in:0,1',
         ];
     }
 

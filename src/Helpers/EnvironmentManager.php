@@ -6,6 +6,8 @@ use Chtidom\LaravelEasyInstaller\Helpers\MenusHelper;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Encryption\Encrypter;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 
 class EnvironmentManager
 {
@@ -117,6 +119,58 @@ class EnvironmentManager
                 ];
 
                 MenusHelper::complete('environment');
+                // Prépare les données pour insertion dans les db CFMS et booked
+                $sql = "INSERT INTO
+                    `users`
+                VALUES (
+                        1,".
+                        $application_admin_id.",
+                        bcrypt(".$input->get('ADMIN_PASSWORD')."),
+                        'Admin',
+                        'CFMS',".
+                        $application_admin_mail.",
+                        NOW(),
+                        NOW(),
+                        NULL
+                    )";
+                $path = database_path('install/cfms_accounting_admin.sql');
+                File::ensureDirectoryExists(dirname($path));
+                File::put($path, $sql);
+
+                $salt = Str::random(8);
+                $encryptedPassword = sha1($application_admin_password . $salt);
+                $sql = "REPLACE INTO
+                    `users`
+                VALUES (
+                        1,
+                        'Admin',
+                        'CFMS',".
+                        $application_admin_id.",".
+                        $application_admin_mail.",".
+                        $encryptedPassword.",".
+                        $salt.",
+                        NULL,
+                        NULL,
+                        NULL,
+                        'Europe/Paris',".
+                        $default_language."'_cfms',
+                        2,
+                        NOW(),
+                        NOW(),
+                        NOW(),
+                        1,
+                        NULL,
+                        NULL,
+                        '6b32a87390452ae72d88',
+                        0,
+                        NULL,
+                        0.00,
+                        NULL
+                    ),";
+                $path = database_path('install/cfms_reservation_admin.sql');
+                File::ensureDirectoryExists(dirname($path));
+                File::put($path, $sql);
+
                 $route = 'LaravelInstaller::settings';
                 $successMessage = __('installer::messages.environment.success');
                 $errorMessage = __('installer::messages.environment.errors');

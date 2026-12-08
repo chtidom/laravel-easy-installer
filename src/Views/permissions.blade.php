@@ -17,11 +17,11 @@
 
     <div class="buttons">
         @if ( ! isset($permissions['errors']))
-            <a class="button" href="{{ route('LaravelInstaller::environment') }}">
+            <a class="btn btn-primary" href="{{ route('LaravelInstaller::environment') }}">
                 {{ trans('installer::installer_messages.next') }}
             </a>
         @else
-            <a class="button" href="javascript:window.location.href='';">
+            <a class="btn-primary" href="javascript:window.location.href='';">
                 {{ trans('installer::installer_messages.permissions.checkPermissionAgain') }}
             </a>
         @endif
