@@ -106,7 +106,7 @@ class EnvironmentManager
                 $application_admin_password = base64_encode( $init_crypting_vector.$hmac.$ciphertext_raw );
 
                 $envSetting = [
-                    'FQDN_CFMS'      => $_SERVER["HTTP_ORIGIN"],
+                    'FQDN_CFMS'      => str_replace($_SERVER["REQUEST_SCHEME"]."://", "", $_SERVER["HTTP_ORIGIN"]),
                     'HTTP_PROTOCOL'  => $_SERVER["REQUEST_SCHEME"],
                     'APP_NAME'       => $application_name,
                     'APP_LANGUAGE'   => $default_language,
@@ -123,16 +123,16 @@ class EnvironmentManager
                 $sql = "INSERT INTO
                     `users`
                 VALUES (
-                        1,".
-                        $application_admin_id.",
-                        bcrypt(".$input->get('ADMIN_PASSWORD')."),
+                        1,'".
+                        $application_admin_id."',
+                        '".bcrypt($input->get('ADMIN_PASSWORD'))."',
                         'Admin',
-                        'CFMS',".
-                        $application_admin_mail.",
+                        'CFMS',
+                        '".$application_admin_mail."',
                         NOW(),
                         NOW(),
                         NULL
-                    )";
+                    );";
                 $path = database_path('install/cfms_accounting_admin.sql');
                 File::ensureDirectoryExists(dirname($path));
                 File::put($path, $sql);
@@ -144,16 +144,16 @@ class EnvironmentManager
                 VALUES (
                         1,
                         'Admin',
-                        'CFMS',".
-                        $application_admin_id.",".
-                        $application_admin_mail.",".
-                        $encryptedPassword.",".
-                        $salt.",
+                        'Booked',
+                        '".$application_admin_id."',
+                        '".$application_admin_mail."',
+                        '".$encryptedPassword."',
+                        '".$salt."',
                         NULL,
                         NULL,
                         NULL,
-                        'Europe/Paris',".
-                        $default_language."'_cfms',
+                        'Europe/Paris',
+                        '".$default_language."_cfms',
                         2,
                         NOW(),
                         NOW(),
@@ -161,12 +161,12 @@ class EnvironmentManager
                         1,
                         NULL,
                         NULL,
-                        '6b32a87390452ae72d88',
+                        '".Str::random(20)."',
                         0,
                         NULL,
                         0.00,
                         NULL
-                    ),";
+                    );";
                 $path = database_path('install/cfms_reservation_admin.sql');
                 File::ensureDirectoryExists(dirname($path));
                 File::put($path, $sql);

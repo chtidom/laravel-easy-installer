@@ -243,6 +243,12 @@ return [
             'method' => "post"
         ],
         [
+            'key'    => 'mailTest',
+            'uri'    => 'mail/test',
+            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\MailController::class, 'test'],
+            'method' => "post"
+        ],
+        [
             'key'    => 'final',
             'uri'    => 'final',
             'action' => [\Chtidom\LaravelEasyInstaller\Controllers\FinalController::class, 'finish'],

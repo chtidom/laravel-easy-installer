@@ -78,27 +78,27 @@ class CreateDatabasesJob
                     $this->report2("Base « {$db['label']} » : import de la structure…", $pct(0.5));
                     $this->importDump($db['name'], $db['schema']);
 
-                    if (!empty($db['data'])) {
-                        if (!is_array($db["data"])) {
-                            $db["data"] = (array)$db["data"];
-                        }
-                        foreach ($db["data"] as $index => $fileData) {
-                            $this->report2("Base « {$db['label']} » : import des données…", $pct(0.5 + ($index+1) * (0.2) / count($db["data"])));
-                            $this->importDump($db['name'], $fileData);
-                        }
+                    if (!empty($db["data"])) {
+                        $this->report2("Base « {$db['label']} » : import des données de base…", $pct(0.6));
+                        $this->importDump($db['name'], $db["data"]);
                     }
 
-                    if ($this->fill && !empty($db['fill'])) {
-                        $this->report2("Base « {$db['label']} » : import des données…", $pct(0.8));
+                    if (!empty($db['admin'])) {
+                        $this->report2("Base « {$db['label']} » : création des comptes admin…", $pct(0.7));
+                        $this->importDump($db['name'], $db['admin']);
+                    }
+
+                    if (!empty($db['fill'])) {
+                        $this->report2("Base « {$db['label']} » : import des données du jeu de test…", $pct(0.8));
                         $this->importDump($db['name'], $db['fill']);
                     }
                 }
 
                 $this->report2("Base « {$db['label']} » : vérification de la connexion…", $pct(0.9));
                 $this->verifyUser($db);
-            }
-
+            }   
             self::report('done', 'Bases et utilisateurs créés.', 100);
+            sleep(1);
         } catch (\Throwable $e) {
             self::report('error', $e->getMessage(), 0);
         }
@@ -113,7 +113,7 @@ class CreateDatabasesJob
     private function checkFiles(): void
     {
         foreach ($this->databases as $db) {
-            foreach (array_filter([$db['schema'], $this->fill ? $db['data'] : null]) as $file) {
+            foreach (array_filter([$db['schema'], $db['admin'], $db["data"], $this->fill ? $db['fill'] : null]) as $file) {
                 if (!is_file($file) || !is_readable($file)) {
                     throw new \RuntimeException("Dump introuvable ou illisible : $file");
                 }

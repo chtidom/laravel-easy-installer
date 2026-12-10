@@ -94,6 +94,12 @@
                 <input type="password" id="MAIL_ENCRYPTION" name="MAIL_ENCRYPTION" class="form-control" value="{{ $screenData['MAIL_ENCRYPTION'] }}">
             </div>
         </div>
+
+        <div class="float-left">
+            <a class="btn btn-success" onclick="checkConnexion();return false">
+                {{ trans('installer::installer_messages.check') }}
+            </a>
+        </div>
         
         <div class="modal-footer">
             <div class="buttons">
@@ -112,6 +118,17 @@
                 data: $("#env-form").serialize(),
                 container: "#env-form",
                 messagePosition: "inline"
+            });
+        }
+
+        function checkConnexion() {
+            var data = $("#env-form").serialize();
+            $.easyAjax({
+                type: 'POST',
+                dataType: 'json',
+                url: "{!! route('LaravelInstaller::mailTest') !!}",
+                data: data,
+                messagePosition: "toastr"
             });
         }
     </script>

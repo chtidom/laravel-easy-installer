@@ -27,10 +27,8 @@ class DatabaseManager
                     'user'     => $request->DB_USERNAME,
                     'password' => $request->DB_PASSWORD,
                     'schema'   => "$dir/cfms_accounting.sql",
-                    'data'     => [
-                        "$dir/cfms_accounting_data.sql",
-                        "$dir/cfms_accounting_admin.sql"
-                    ],
+                    'admin'    => "$dir/cfms_accounting_admin.sql",
+                    'data'     => "$dir/cfms_accounting_data.sql",
                     'fill'     => "$dir/cfms_accounting_test_data.sql",
                 ],
                 [
@@ -39,13 +37,13 @@ class DatabaseManager
                     'user'     => $request->DB_USERNAME_RESERVATION,
                     'password' => $request->DB_PASSWORD_RESERVATION,
                     'schema'   => "$dir/cfms_reservation.sql",
-                    'data'     => [
-                        "$dir/cfms_reservation_data.sql",
-                        "$dir/cfms_reservation_admin.sql"
-                    ],
+                    'data'     => "$dir/cfms_reservation_data.sql",
+                    'admin'    => "$dir/cfms_reservation_admin.sql",
                     'fill'     => "$dir/cfms_reservation_test_data.sql",
                 ],
             ];
+
+            \Log::debug($databases);
 
             // Évite que le polling voie un état "idle" entre la réponse et le démarrage du job
             CreateDatabasesJob::report('running', 'Démarrage…', 0);
@@ -64,19 +62,6 @@ class DatabaseManager
         } catch (Exception $e) {
             return $this->response($e->getMessage());
         }
-    }
-
-    
-
-    /**
-     * Seed the database.
-     *
-     * @return array
-     */
-    private function seed()
-    {
-
-        return $this->response(trans('installer::installer_messages.database.seeded'), 'success');
     }
 
     /**

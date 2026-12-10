@@ -2,11 +2,12 @@
 
 namespace Chtidom\LaravelEasyInstaller\Helpers;
 
+use Illuminate\Support\Facades\File;
 
 class InstalledFileManager
 {
     /**
-     * Create installed file.
+     * Create installed file
      *
      * @return int
      */

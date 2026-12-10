@@ -208,7 +208,7 @@ return [
      */
     'final' => [
         'exit' => 'Cliquez ici pour quitter',
-        'finished' => 'L’application a été installée avec succès.',
-        'title' => 'Terminé',
+        'finished' => 'L’application a été installée avec succès.<br>Vous allez être redirigé dans quelques secondes.',
+        'title' => 'Application installée',
     ],
 ];

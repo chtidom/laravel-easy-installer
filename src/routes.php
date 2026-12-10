@@ -23,4 +23,4 @@ Route::group([
             $r->middleware($route['middleware']);
         }
     }
-});
+})->middleware('reinstall');

@@ -2,9 +2,11 @@
 
 namespace Chtidom\LaravelEasyInstaller\Providers;
 
+use Chtidom\LaravelEasyInstaller\Middleware\canInstall;
+use Chtidom\LaravelEasyInstaller\Middleware\canReinstall;
+use Illuminate\Contracts\Http\Kernel as HttpKernel;
 use Illuminate\Routing\Router;
 use Illuminate\Support\ServiceProvider;
-use Chtidom\LaravelEasyInstaller\Middleware\canInstall;
 
 class LaravelInstallerServiceProvider extends ServiceProvider
 {
@@ -39,6 +41,11 @@ class LaravelInstallerServiceProvider extends ServiceProvider
         $this->loadTranslationsFrom(__DIR__.'/../Lang', 'installer');
         $this->loadViewsFrom(__DIR__.'/../Views', 'installer');
         $router->middlewareGroup('install', [canInstall::class]);
+
+        // Pile globale : s'applique à TOUTES les requêtes
+        $kernel = $this->app->make(HttpKernel::class);
+        $kernel->pushMiddleware(canInstall::class); // bloque tout si non installé et redirige vers /install
+        $kernel->pushMiddleware(canReinstall::class);  // ferme /install si installé et redirige vers /
     }
 
     /**

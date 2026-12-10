@@ -3,7 +3,8 @@
 namespace Chtidom\LaravelEasyInstaller\Middleware;
 
 use Closure;
-use DB;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 
 /**
  * Class canInstall
@@ -12,44 +13,37 @@ use DB;
 
 class canInstall
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure  $next
-     * @return mixed
-     */
-    public function handle($request, Closure $next)
-    {
+    protected array $except = [
+        'install',
+        'install/*',
+        '*/install',
+        '*/install/*',
+    ];
 
-        if($this->alreadyInstalled()) {
-            abort(404);
+    public function handle(Request $request, Closure $next)
+    {
+        // App installée : on ne bloque rien, le site tourne normalement
+        // Routes d'installation : toujours accessibles tant que non installé
+        if ($this->alreadyInstalled() || $this->shouldPassThrough($request)) {
+            return $next($request);
         }
 
-        $this->changePhpConfigs();
-
-        return $next($request);
+        return redirect()->route('LaravelInstaller::welcome');
     }
 
-    /**
-     * If application is already installed.
-     *
-     * @return bool
-     */
-    public function alreadyInstalled()
+    public function alreadyInstalled(): bool
     {
-        return file_exists(storage_path('installed'));
+        return File::exists(storage_path('installed'));
     }
 
-    private function changePhpConfigs()
+    protected function shouldPassThrough(Request $request): bool
     {
-        try {
-            ini_set('max_execution_time', 0); // Set unlimited execution time
-            ini_set('memory_limit', -1);      // Set unlimited memory limit
-        } catch (\Exception $e) {
-            // Log or report the exception message
-            logger()->error('Error changing PHP configurations: ' . $e->getMessage());
+        foreach ($this->except as $pattern) {
+            if ($request->is($pattern)) {
+                return true;
+            }
         }
-    }
 
+        return false;
+    }
 }
