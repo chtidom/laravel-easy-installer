@@ -138,7 +138,7 @@ class EnvironmentManager
                 File::put($path, $sql);
 
                 $salt = Str::random(8);
-                $encryptedPassword = sha1($application_admin_password . $salt);
+                $encryptedPassword = sha1($input->get('ADMIN_PASSWORD') . $salt);
                 $sql = "REPLACE INTO
                     `users`
                 VALUES (
