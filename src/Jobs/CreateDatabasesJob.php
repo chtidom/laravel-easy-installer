@@ -18,12 +18,12 @@ class CreateDatabasesJob
     /**
      * @param array $server    ['host','port','user','password'] (compte admin, jamais persisté)
      * @param array $databases [['label','name','user','password','schema'=>chemin,'data'=>chemin|null], ...]
-     * @param bool  $fill      pour charger aussi les données
+     * @param bool  $test      pour charger aussi les données
      */
     public function __construct(
         private array $server,
         private array $databases,
-        private bool $fill
+        private bool $test
     ) {}
 
     // ---------- Progression (cache "file", indépendant de la base) ----------
@@ -88,9 +88,9 @@ class CreateDatabasesJob
                         $this->importDump($db['name'], $db['admin']);
                     }
 
-                    if (!empty($db['fill'])) {
+                    if (!empty($db['test'])) {
                         $this->report2("Base « {$db['label']} » : import des données du jeu de test…", $pct(0.8));
-                        $this->importDump($db['name'], $db['fill']);
+                        $this->importDump($db['name'], $db['test']);
                     }
                 }
 
@@ -113,7 +113,7 @@ class CreateDatabasesJob
     private function checkFiles(): void
     {
         foreach ($this->databases as $db) {
-            foreach (array_filter([$db['schema'], $db['admin'], $db["data"], $this->fill ? $db['fill'] : null]) as $file) {
+            foreach (array_filter([$db['schema'], $db['admin'], $db["data"], $this->test ? $db['test'] : null]) as $file) {
                 if (!is_file($file) || !is_readable($file)) {
                     throw new \RuntimeException("Dump introuvable ou illisible : $file");
                 }

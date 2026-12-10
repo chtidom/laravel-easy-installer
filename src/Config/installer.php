@@ -67,6 +67,7 @@ return [
     | - action   : [ClasseDuControleur::class, 'methode']
     | - icon     : classe CSS de l'icône dans la barre d'étapes
     | - tooltip  : texte du tooltip
+    | - showLink : boolen ou tableau des steps à avoir accompli pour afficher le lien
     |
     | Vous pouvez ajouter autant d'étapes que nécessaire, y compris des
     | contrôleurs de VOTRE application (namespace App\...).
@@ -102,6 +103,7 @@ return [
         ],
         [
             'key'       => 'environment',
+            'nextRoute' => 'settings',
             'uri'       => 'environment',
             'action'    => [EnvironmentController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-house-laptop',
@@ -113,6 +115,7 @@ return [
         ],
         [
             'key'       => 'settings',
+            'nextRoute' => 'database',
             'uri'       => 'settings',
             'action'    => [SettingsController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-gears',
@@ -125,6 +128,7 @@ return [
         ],
         [
             'key'       => 'database',
+            'nextRoute' => 'ldap',
             'uri'       => 'database',
             'action'    => [DatabaseController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-database',
@@ -138,6 +142,7 @@ return [
         ],
         [
             'key'       => 'ldap',
+            'nextRoute' => 'mail',
             'uri'       => 'ldap',
             'action'    => [LdapController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-address-book',
@@ -151,6 +156,7 @@ return [
         ],
         [
             'key'       => 'mail',
+            'nextRoute' => 'final',
             'uri'       => 'mail',
             'action'    => [MailController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-envelopes-bulk',

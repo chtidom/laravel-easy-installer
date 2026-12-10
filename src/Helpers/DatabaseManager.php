@@ -22,28 +22,16 @@ class DatabaseManager
             $dir = base_path('database/install');
             $databases = [
                 [
-                    'label'    => 'CFMS',
+                    'label'    => 'database',
                     'name'     => $request->DB_DATABASE,
                     'user'     => $request->DB_USERNAME,
                     'password' => $request->DB_PASSWORD,
-                    'schema'   => "$dir/cfms_accounting.sql",
-                    'admin'    => "$dir/cfms_accounting_admin.sql",
-                    'data'     => "$dir/cfms_accounting_data.sql",
-                    'fill'     => "$dir/cfms_accounting_test_data.sql",
-                ],
-                [
-                    'label'    => 'Réservation',
-                    'name'     => $request->DB_DATABASE_RESERVATION,
-                    'user'     => $request->DB_USERNAME_RESERVATION,
-                    'password' => $request->DB_PASSWORD_RESERVATION,
-                    'schema'   => "$dir/cfms_reservation.sql",
-                    'data'     => "$dir/cfms_reservation_data.sql",
-                    'admin'    => "$dir/cfms_reservation_admin.sql",
-                    'fill'     => "$dir/cfms_reservation_test_data.sql",
+                    'schema'   => "$dir/dump_schema.sql",
+                    'admin'    => "$dir/dump_admin.sql",
+                    'data'     => "$dir/dump_data.sql",
+                    'test'     => "$dir/dump_test_data.sql",
                 ],
             ];
-
-            \Log::debug($databases);
 
             // Évite que le polling voie un état "idle" entre la réponse et le démarrage du job
             CreateDatabasesJob::report('running', 'Démarrage…', 0);

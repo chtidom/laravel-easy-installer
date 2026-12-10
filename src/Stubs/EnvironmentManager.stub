@@ -1,0 +1,104 @@
+<?php
+
+namespace App\Installer;
+
+use Chtidom\LaravelEasyInstaller\Helpers\EnvironmentManager as BaseEnvironmentManager;
+use Illuminate\Encryption\Encrypter;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
+
+class EnvironmentManager extends BaseEnvironmentManager
+{
+    protected function environmentStep(Request $input): array
+    {
+        $key = $input->get('ENCRYPTION_KEY');
+        $iv = $input->get('ENCRYPTION_IV');
+        $password = $input->get('ADMIN_PASSWORD');
+
+        $cipher = openssl_encrypt($password, 'AES-128-CTR', $key, OPENSSL_RAW_DATA, $iv);
+        $hmac = hash_hmac('sha256', $cipher, $key, true);
+
+        $this->writeAdminSql($input);
+
+        return [
+            'FQDN_CFMS'      => $input->getHttpHost(),
+            'HTTP_PROTOCOL'  => $input->getScheme(),
+            'APP_KEY'        => 'base64:' . base64_encode(Encrypter::generateKey(config('app.cipher'))),
+            'ADMIN_PASSWORD' => base64_encode($iv . $hmac . $cipher),
+        ] + $this->inputs($input, [
+            'APP_NAME', 'APP_LANGUAGE', 'ADMIN_LOGIN', 'ADMIN_EMAIL',
+            'ENCRYPTION_KEY', 'ENCRYPTION_IV',
+        ]);
+    }
+
+    protected function settingsStep(Request $input): array
+    {
+        return $this->inputs($input, [
+            'SHOW_DISABLED_MENUS', 'TRANSACTION_INTERVAL', 'TIME_TO_SELECT_CREDIT',
+            'DELAY_BEFORE_LOGOUT', 'TIMELAPSE_START', 'TIMELAPSE_END',
+            'TIMELAPSE_REDUCTION_FACTOR', 'DELAY_START', 'DELAY_REDUCTION_FACTOR',
+            'BILLING_MODE', 'RESERVATION_DEFAULT_LANGUAGE', 'RESERVATION_DEFAULT_TIMEZONE',
+        ]);
+    }
+
+    protected function databaseStep(Request $input): array
+    {
+        return $this->inputs($input, [
+            'DB_HOST', 'DB_PORT', 'DB_DATABASE', 'DB_USERNAME', 'DB_PASSWORD',
+            'DB_DATABASE_RESERVATION', 'DB_USERNAME_RESERVATION', 'DB_PASSWORD_RESERVATION',
+        ]) + [
+            'DB_HOST_RESERVATION' => $input->get('DB_HOST'),
+            'DB_PORT_RESERVATION' => $input->get('DB_PORT'),
+        ];
+    }
+
+    protected function ldapStep(Request $input): array
+    {
+        return $this->inputs($input, [
+            'LDAP_HOST', 'LDAP_PORT', 'LDAP_PROTOCOL', 'LDAP_PROTOCOL_VERSION',
+            'LDAP_BASE_NAME', 'LDAP_GROUP', 'LDAP_ADMIN_USERNAME', 'LDAP_ADMIN_PASSWORD',
+        ]);
+    }
+
+    protected function mailStep(Request $input): array
+    {
+        return $this->inputs($input, [
+            'MAIL_MAILER', 'MAIL_HOST', 'MAIL_PORT', 'MAIL_FROM_ADDRESS', 'MAIL_FROM_NAME',
+            'MAIL_DEBUG_TO', 'MAIL_USERNAME', 'MAIL_PASSWORD', 'MAIL_ENCRYPTION',
+        ]);
+    }
+
+    private function writeAdminSql(Request $input): void
+    {
+        // protège les valeurs saisies contre l'injection SQL (MySQL, utf8mb4)
+        $q = fn($value) => "'" . addslashes((string) $value) . "'";
+
+        $login = $q($input->get('ADMIN_LOGIN'));
+        $email = $q($input->get('ADMIN_EMAIL'));
+        $hash = $q(bcrypt($input->get('ADMIN_PASSWORD')));
+
+        $this->putSql('cfms_accounting_admin.sql',
+            "INSERT INTO `users` VALUES (1, {$login}, {$hash}, 'Admin', 'CFMS', {$email}, NOW(), NOW(), NULL);"
+        );
+
+        $salt = Str::random(8);
+        $sha = $q(sha1($input->get('ADMIN_PASSWORD') . $salt));
+        $salt = $q($salt);
+        $language = $q($input->get('APP_LANGUAGE') . '_cfms');
+        $token = $q(Str::random(20));
+
+        $this->putSql('cfms_reservation_admin.sql',
+            "REPLACE INTO `users` VALUES (1, 'Admin', 'Booked', {$login}, {$email}, {$sha}, {$salt}, "
+            . "NULL, NULL, NULL, 'Europe/Paris', {$language}, 2, NOW(), NOW(), NOW(), 1, "
+            . "NULL, NULL, {$token}, 0, NULL, 0.00, NULL);"
+        );
+    }
+
+    private function putSql(string $file, string $sql): void
+    {
+        $path = database_path('install/' . $file);
+        File::ensureDirectoryExists(dirname($path));
+        File::put($path, $sql);
+    }
+}

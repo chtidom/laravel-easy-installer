@@ -2,6 +2,8 @@
 
 namespace Chtidom\LaravelEasyInstaller\Providers;
 
+use Chtidom\LaravelEasyInstaller\Helpers\DatabaseManager;
+use Chtidom\LaravelEasyInstaller\Helpers\EnvironmentManager;
 use Chtidom\LaravelEasyInstaller\Middleware\canInstall;
 use Chtidom\LaravelEasyInstaller\Middleware\canReinstall;
 use Illuminate\Contracts\Http\Kernel as HttpKernel;
@@ -26,6 +28,28 @@ class LaravelInstallerServiceProvider extends ServiceProvider
     {
         $this->publishFiles();
         $this->mergeConfigFrom(__DIR__.'/../Config/installer.php', 'installer');
+
+        $this->app->bind(EnvironmentManager::class, function ($app) {
+            $class = config('installer.environment_manager', 'App\\Installer\\EnvironmentManager');
+ 
+            if (!class_exists($class)) {
+                $class = EnvironmentManager::class;
+            }
+ 
+            // build() et non make(), pour éviter une récursion sur ce binding
+            return $app->build($class);
+        });
+
+        $this->app->bind(DatabaseManager::class, function ($app) {
+            $class = config('installer.database_manager', 'App\\Installer\\DatabaseManager');
+ 
+            if (!class_exists($class)) {
+                $class = DatabaseManager::class;
+            }
+ 
+            // build() et non make(), pour éviter une récursion sur ce binding
+            return $app->build($class);
+        });
 
         include __DIR__ . '/../routes.php';
     }
@@ -55,6 +79,14 @@ class LaravelInstallerServiceProvider extends ServiceProvider
      */
     protected function publishFiles()
     {
+        $this->publishes([
+            __DIR__.'/../Stubs/EnvironmentManager.stub' => app_path('Installer/EnvironmentManager.php'),
+        ], 'installer-environment');
+
+        $this->publishes([
+            __DIR__.'/../Stubs/DatabaseManager.stub' => app_path('Installer/DatabaseManager.php'),
+        ], 'installer-database');
+
         $this->publishes([
             __DIR__.'/../Config/installer.php' => config_path('installer.php'),
         ], 'installer-config');
