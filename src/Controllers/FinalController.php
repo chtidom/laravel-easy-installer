@@ -17,17 +17,21 @@ class FinalController extends Controller
     public function finish(InstalledFileManager $fileManager)
     {
         $finished = true;
+        $nextUrl = null;
         foreach (config('installer.steps', []) as $index => $step) {
             if(!$index) continue;
             if (!MenusHelper::isCompleted($step["key"])) {
                 $finished = false;
+                // première étape non complète
+                if (is_null($nextUrl)) {
+                    $nextUrl = route('LaravelInstaller::'.$step["key"]);
+                }
             }
         }
         if ($finished) {
             $fileManager->create();
-            return view('installer::finished');
-        }
-
-        
+            $nextUrl = url("/");
+        } 
+        return view('installer::finished',compact("finished", "nextUrl"));
     }
 }

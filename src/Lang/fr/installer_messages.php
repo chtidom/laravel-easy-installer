@@ -207,8 +207,10 @@ return [
      *
      */
     'final' => [
+        'complete' => "Compléter",
         'exit' => 'Cliquez ici pour quitter',
-        'finished' => 'L’application a été installée avec succès.<br>Vous allez être redirigé dans quelques secondes.',
-        'title' => 'Application installée',
+        'finished' => "L'application a été installée avec succès.<br>Vous allez être redirigé dans quelques secondes.",
+        'not_finished' => "L’application n'a pas pu être installée.<br>Il y encore des étapes à compléter.<br>Vous allez être redirigé dans quelques secondes.",
+        'title' => "Bilan de l'installation",
     ],
 ];

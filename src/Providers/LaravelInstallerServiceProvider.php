@@ -62,6 +62,7 @@ class LaravelInstallerServiceProvider extends ServiceProvider
      */
     public function boot(Router $router)
     {
+        $this->publishFiles();
         $this->loadTranslationsFrom(__DIR__.'/../Lang', 'installer');
         $this->loadViewsFrom(__DIR__.'/../Views', 'installer');
         $router->middlewareGroup('install', [canInstall::class]);
@@ -93,7 +94,7 @@ class LaravelInstallerServiceProvider extends ServiceProvider
 
         $this->publishes([
             __DIR__.'/../assets' => public_path('installer'),
-        ], 'public');
+        ], 'installer-assets');
 
         $this->publishes([
             __DIR__.'/../Views' => resource_path('views/vendor/installer'),
