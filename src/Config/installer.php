@@ -103,6 +103,58 @@ return [
             'icon'      => 'fa-solid fa-house-laptop',
             'tooltip'   => 'environment.title',
             'showLink'  => true,
+            'form' => [
+                [
+                    'id' => 'main',
+                    'rows' => [
+                        [
+                            [
+                                'name'      => 'APP_LANGUAGE', 
+                                'type'      => 'select', 
+                                'label'     => 'environment.default_language',
+                                'col'       => 'col-4 mb-3', 
+                                'options'   => [
+                                    'fr' => 'french', 
+                                    'en' => 'english'
+                                ]
+                            ],
+                            [
+                                'name'  => 'APP_NAME', 
+                                'label' => 'environment.application_name',
+                                'col'   => 'col-8 mb-3', 
+                                'help'  => 'environment.application_name_help'
+                            ],
+                        ],
+                        [
+                            [
+                                'name'      => 'ENCRYPTION_KEY', 
+                                'type'      => 'generated', 
+                                'charset'   => 'alnum',
+                                'label'     => 'environment.crypting_key', 
+                                'help'      => 'environment.crypting_key_help'
+                            ],
+                            [
+                                'name'      => 'ENCRYPTION_IV', 
+                                'type'      => 'generated', 
+                                'charset'   => 'digits',
+                                'label'     => 'environment.init_crypting_vector', 
+                                'help'      => 'environment.init_crypting_vector_help'
+                            ],
+                        ],
+                        [
+                            ['name' => 'ADMIN_LOGIN', 'label' => 'environment.application_admin_id',
+                            'help' => 'environment.application_admin_id_help'],
+                            ['name' => 'ADMIN_EMAIL', 'label' => 'environment.application_admin_mail',
+                            'help' => 'environment.application_admin_mail_help'],
+                        ],
+                        [
+                            ['name' => 'ADMIN_PASSWORD', 'type' => 'password', 'confirmed' => true, 'prefill' => false,
+                            'label' => 'environment.application_admin_password',
+                            'help' => 'environment.application_admin_password_help', 'help_html' => true],
+                        ],
+                    ],
+                ],
+            ],
         ],
         'settings' => [
             'nextRoute' => 'database',
