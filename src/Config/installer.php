@@ -75,107 +75,190 @@ return [
     */
 
     'steps' => [
-        [
-            'key'       => 'welcome',
+        'welcome' => [
             'uri'       => '/',
             'action'    => [WelcomeController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-info',
             'tooltip'   => null,
             'showLink'  => false,
         ],
-        [
-            'key'       => 'requirements',
+        'requirements' => [
             'uri'       => 'requirements',
             'action'    => [RequirementsController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-list-check',
             'tooltip'   => 'requirements.title',
             'showLink'  => true,
         ],
-        [
-            'key'       => 'permissions',
+        'permissions' => [
             'uri'       => 'permissions',
             'action'    => [PermissionsController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-pen-to-square',
             'tooltip'   => 'permissions.title',
-            'showLink'  => [
-                'requirements',
-            ]
+            'showLink'  => true,
         ],
-        [
-            'key'       => 'environment',
+        'environment' => [
             'nextRoute' => 'settings',
             'uri'       => 'environment',
             'action'    => [EnvironmentController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-house-laptop',
             'tooltip'   => 'environment.title',
-            'showLink'  => [
-                'requirements',
-                'permissions'
-            ]
+            'showLink'  => true,
         ],
-        [
-            'key'       => 'settings',
+        'settings' => [
             'nextRoute' => 'database',
             'uri'       => 'settings',
             'action'    => [SettingsController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-gears',
             'tooltip'   => 'settings.title',
-            'showLink'  => [
-                'requirements',
-                'permissions',
-                'environment'
-            ]
+            'showLink'  => true,
         ],
-        [
-            'key'       => 'database',
+        'database' => [
             'nextRoute' => 'ldap',
             'uri'       => 'database',
             'action'    => [DatabaseController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-database',
             'tooltip'   => 'database.title',
-            'showLink'  => [
-                'requirements',
-                'permissions',
-                'environment',
-                'settings'
-            ]
+            'showLink'  => true,
+            'notice'    => 'database.warning',
+            'form'      => [
+                [
+                    'id'    => 'content_server', 
+                    'title' => 'database.server', 
+                    'open'  => true,
+                    'rows'  => [
+                        [
+                            [
+                                'name'  => 'DB_HOST', 
+                                'label' => 'database.host', 
+                                'col'   => 'col-4 mb-3',
+                                'class' => 'test-connexion', 
+                                'help'  => 'database.host_help'
+                            ],
+                            [
+                                'name'  => 'DB_PORT', 
+                                'type'  => 'number', 
+                                'label' => 'database.port', 
+                                'col'   => 'col-4 mb-3',
+                                'class' => 'test-connexion', 
+                                'help'  => 'database.port_help'
+                            ],
+                            [
+                                'name'  => 'db_admin', 
+                                'env'   => false, 
+                                'label' => 'database.admin', 
+                                'col'   => 'col-4 mb-3',
+                                'class' => 'test-connexion'
+                            ],
+                        ],
+                        [
+                            [
+                                'name'      => 'db_admin_password', 
+                                'type'      => 'password', 
+                                'confirmed' => true, 
+                                'env'       => false,
+                                'label'     => 'database.admin_password', 
+                                'col'       => 'col-4 mb-3', 
+                                'class'     => 'test-connexion'
+                            ],
+                            [
+                                'type'      => 'button', 
+                                'label'     => 'check', 
+                                'btn'       => 'btn-success',
+                                'onclick'   => 'checkConnexion()', 
+                                'col'       => 'col-4 text-end'
+                            ],
+                        ],
+                    ],
+                ],
+                [
+                    'id'    => 'content_cfms', 
+                    'title' => 'database.cfms',
+                    'rows'  => [
+                        [
+                            [
+                                'name'  => 'DB_DATABASE', 
+                                'label' => 'database.cfms_db'],
+                            [
+                                'name'  => 'DB_USERNAME', 
+                                'label' => 'database.cfms_username', 
+                                'help'  => 'database.cfms_username_help'
+                            ],
+                        ],
+                        [
+                            [   
+                                'name'      => 'DB_PASSWORD', 
+                                'type'      => 'password', 
+                                'confirmed' => true, 
+                                'label'     => 'database.cfms_password'
+                            ],
+                        ],
+                    ],
+                ],
+                [
+                    'id'    => 'content_booked', 
+                    'title' => 'database.booked',
+                    'rows'  => [
+                        [
+                            [
+                                'name'  => 'DB_DATABASE_RESERVATION', 
+                                'label' => 'database.booked_db'
+                            ],
+                            [
+                                'name'  => 'DB_USERNAME_RESERVATION', 
+                                'label' => 'database.booked_username',
+                                'help'  => 'database.booked_username_help'
+                            ],
+                        ],
+                        [
+                            [
+                                'name'      => 'DB_PASSWORD_RESERVATION', 
+                                'type'      => 'password', 
+                                'confirmed' => true,
+                                'label'     => 'database.booked_password'
+                            ],
+                        ],
+                    ],
+                ],
+                [
+                    'id'    => 'options', 
+                    'class' => 'mt-2',
+                    'rows'  => [
+                        [
+                            [
+                                'name'      => 'FILL_DATABASE', 
+                                'type'      => 'checkbox', 
+                                'env'       => false,
+                                'label'     => 'database.fill_with_data', 
+                                'required'  => false
+                            ],
+                        ],
+                    ],
+                ],
+            ],
         ],
-        [
-            'key'       => 'ldap',
+        'ldap' => [
             'nextRoute' => 'mail',
             'uri'       => 'ldap',
             'action'    => [LdapController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-address-book',
             'tooltip'   => 'ldap.title',
-            'showLink'  => [
-                'requirements',
-                'permissions',
-                'environment',
-                'settings'
-            ]
+            'showLink'  => true,
         ],
-        [
-            'key'       => 'mail',
+        'mail' => [
             'nextRoute' => 'final',
             'uri'       => 'mail',
             'action'    => [MailController::class, 'getScreen'],
             'icon'      => 'fa-solid fa-envelopes-bulk',
             'tooltip'   => 'mail.title',
-            'showLink'  => [
-                'requirements',
-                'permissions',
-                'environment',
-                'settings'
-            ]
+            'showLink'  => true,
         ],
 
         // ----- Vos étapes personnalisées : ajoutez simplement des entrées ici -----
-        // [
-        //     'key'    => 'license',
-        //     'uri'    => 'license',
-        //     'action' => [\App\Http\Controllers\Installer\LicenseController::class, 'show'],
-        //     'icon'   => 'database', // ou votre propre classe d'icône
-        // ],
+        //     'key'    => [
+        //          'uri'    => 'license',
+        //          'action' => [\App\Http\Controllers\Installer\LicenseController::class, 'show'],
+        //          'icon'   => 'database', // ou votre propre classe d'icône
+        //      ],
     ],
 
     /*

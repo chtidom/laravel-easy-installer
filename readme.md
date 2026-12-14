@@ -65,9 +65,13 @@ to only update the config
 ```bash
 php artisan vendor:publish --provider="Chtidom\LaravelEasyInstaller\Providers\LaravelInstallerServiceProvider" --tag=installer-config --force
 ```
-to only update the assetz and the views
+to only update the assets 
 ```bash
-php artisan vendor:publish --provider="Chtidom\LaravelEasyInstaller\Providers\LaravelInstallerServiceProvider" --tag=public --force
+php artisan vendor:publish --provider="Chtidom\LaravelEasyInstaller\Providers\LaravelInstallerServiceProvider" --tag=installer-assets --force
+```
+and the views
+```bash
+php artisan vendor:publish --provider="Chtidom\LaravelEasyInstaller\Providers\LaravelInstallerServiceProvider" --tag=installer-views --force
 ```
 
 You will notice additional files and folders appear in your project :

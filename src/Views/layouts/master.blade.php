@@ -28,11 +28,11 @@
         <ul class="step">
             @foreach (config('installer.steps', []) as $key => $step)
                 @php 
-                $showLink = !empty($step["showLink"]) && ($step["showLink"] === true || (is_array($step["showLink"]) && \Chtidom\LaravelEasyInstaller\Helpers\MenusHelper::isLinkable($step["key"])));
+                $showLink = !empty($step["showLink"]) && $step["showLink"] === true;
                 $txt = trans("installer::installer_messages.".$step['tooltip']);
                 @endphp
                 <li class="step__divider"></li>
-                <li class="step__item {{ isActive('LaravelInstaller::' . $step['key']) }} {{ !empty($step['tooltip']) ? 'has-tooltip' : '' }}">
+                <li class="step__item {{ isActive('LaravelInstaller::' . $key) }} {{ !empty($step['tooltip']) ? 'has-tooltip' : '' }}">
                     @if ($showLink)
                     <a href="{{ route('LaravelInstaller::'.$step['uri']) }}" class="text-decoration-none position-relative d-inline-block">
                     @endif
@@ -40,7 +40,7 @@
                     <i class="step__icon {{ $step['icon'] ?? '' }}"></i>
 
                     @if ($key)
-                    @if (\Chtidom\LaravelEasyInstaller\Helpers\MenusHelper::isCompleted($step["key"]))
+                    @if (\Chtidom\LaravelEasyInstaller\Helpers\MenusHelper::isCompleted($key))
                     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
                     <i class="fa-solid  fa-square-check success"></i>
                     </span>

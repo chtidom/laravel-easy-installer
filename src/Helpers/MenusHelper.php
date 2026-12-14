@@ -2,6 +2,7 @@
 
 namespace Chtidom\LaravelEasyInstaller\Helpers;
 
+use Chtidom\LaravelEasyInstaller\Helpers\FormSchema;
 use Illuminate\Support\Facades\File;
 
 class MenusHelper
@@ -34,12 +35,30 @@ class MenusHelper
         File::delete(self::path());
     }
 
-    public static function isLinkable($step){
-        $arSteps = config('installer.steps', []);
-        $showLink = collect($arSteps)->firstWhere('key', $step)['showLink'] ?? [];
-        $result = collect($showLink)->every(
-            fn ($required) => self::isCompleted($required)
-        );
-        return $result;
+    public static function getNextStep($currentStep) {
+        $arStepsNotCompleted = [];
+        foreach (config('installer.steps', []) as $key => $step) {
+            if (!$step["showLink"]) continue;
+            if (!self::isCompleted($key)) {
+                $arStepsNotCompleted[] = $key;
+            }
+        }
+
+        // si l'étape courante est la dernière non complétée => on redirige sur final
+        if (in_array($currentStep, $arStepsNotCompleted) && count($arStepsNotCompleted) == 1){
+            return "final";
+        } else {
+            foreach ($arStepsNotCompleted as $key) {
+                if ($key !== $currentStep) {
+                    return $key;
+                }
+            }
+        }
+    }
+
+    public static function getStep(string $key): ?array
+    {
+        $config = config('installer.steps');
+        return $config[$key];
     }
 }

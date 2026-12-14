@@ -9,9 +9,9 @@ Route::group([
 ], function () {
 
     // Étapes visibles dans la barre de progression
-    foreach (config('installer.steps', []) as $step) {
+    foreach (config('installer.steps', []) as $key => $step) {
         Route::get($step['uri'], $step['action'])
-            ->name($step['key']);
+            ->name($key);
     }
 
     // Routes annexes (soumissions, finalisation, etc.)

@@ -19,7 +19,7 @@ class FinalController extends Controller
         $finished = true;
         $nextUrl = null;
         foreach (config('installer.steps', []) as $index => $step) {
-            if(!$index) continue;
+            if(!$step["showLink"]) continue;
             if (!MenusHelper::isCompleted($step["key"])) {
                 $finished = false;
                 // première étape non complète
