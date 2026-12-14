@@ -122,9 +122,6 @@ return [
             'notice'    => 'database.warning',
             'form'      => [
                 [
-                    'id'    => 'content_server', 
-                    'title' => 'database.server', 
-                    'open'  => true,
                     'rows'  => [
                         [
                             [
@@ -168,12 +165,6 @@ return [
                                 'col'       => 'col-4 text-end'
                             ],
                         ],
-                    ],
-                ],
-                [
-                    'id'    => 'content_cfms', 
-                    'title' => 'database.cfms',
-                    'rows'  => [
                         [
                             [
                                 'name'  => 'DB_DATABASE', 
@@ -190,31 +181,6 @@ return [
                                 'type'      => 'password', 
                                 'confirmed' => true, 
                                 'label'     => 'database.cfms_password'
-                            ],
-                        ],
-                    ],
-                ],
-                [
-                    'id'    => 'content_booked', 
-                    'title' => 'database.booked',
-                    'rows'  => [
-                        [
-                            [
-                                'name'  => 'DB_DATABASE_RESERVATION', 
-                                'label' => 'database.booked_db'
-                            ],
-                            [
-                                'name'  => 'DB_USERNAME_RESERVATION', 
-                                'label' => 'database.booked_username',
-                                'help'  => 'database.booked_username_help'
-                            ],
-                        ],
-                        [
-                            [
-                                'name'      => 'DB_PASSWORD_RESERVATION', 
-                                'type'      => 'password', 
-                                'confirmed' => true,
-                                'label'     => 'database.booked_password'
                             ],
                         ],
                     ],

@@ -79,7 +79,7 @@ class EnvironmentManager
     /** Lit le 'nextRoute' de l'étape dans config/installer.php */
     protected function nextRoute(string $step): string
     {
-        $next = collect(config('installer.steps'))[$step]['nextRoute'] ?? null;
+        $next = MenusHelper::getStep($step)['nextRoute'] ?? null;
 
         if (!$next) {
             throw new RuntimeException("'nextRoute' manquant pour l'étape : {$step}");
