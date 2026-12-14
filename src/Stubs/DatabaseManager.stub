@@ -2,11 +2,12 @@
 
 namespace App\Installer;
 
+use Chtidom\LaravelEasyInstaller\Helpers\DatabaseManager as BaseDatabaseManager;
 use Chtidom\LaravelEasyInstaller\Jobs\CreateDatabasesJob;
 use Chtidom\LaravelEasyInstaller\Request\DatabaseRequest;
 use Exception;
 
-class DatabaseManager
+class DatabaseManager extends BaseDatabaseManager
 {
     /**
      * Creates the databases.

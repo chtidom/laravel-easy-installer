@@ -39,7 +39,7 @@
                     
                     <i class="step__icon {{ $step['icon'] ?? '' }}"></i>
 
-                    @if ($key)
+                    @if ($showLink)
                     @if (\Chtidom\LaravelEasyInstaller\Helpers\MenusHelper::isCompleted($key))
                     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
                     <i class="fa-solid  fa-square-check success"></i>
