@@ -220,11 +220,11 @@ return [
                         [
                             [
                                 'name'  => 'DB_DATABASE', 
-                                'label' => 'database.cfms_db'],
+                                'label' => 'database.db'],
                             [
                                 'name'  => 'DB_USERNAME', 
-                                'label' => 'database.cfms_username', 
-                                'help'  => 'database.cfms_username_help'
+                                'label' => 'database.username', 
+                                'help'  => 'database.username_help'
                             ],
                         ],
                         [
@@ -232,7 +232,7 @@ return [
                                 'name'      => 'DB_PASSWORD', 
                                 'type'      => 'password', 
                                 'confirmed' => true, 
-                                'label'     => 'database.cfms_password'
+                                'label'     => 'database.password'
                             ],
                         ],
                     ],
