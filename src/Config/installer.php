@@ -174,6 +174,7 @@ return [
             'tooltip'   => 'database.title',
             'showLink'  => true,
             'notice'    => 'database.warning',
+            'test'      => true,
             'form'      => [
                 [
                     'rows'  => [
@@ -257,12 +258,99 @@ return [
             ],
         ],
         'mail' => [
-            'nextRoute' => 'final',
-            'uri'       => 'mail',
-            'action'    => [MailController::class, 'getScreen'],
-            'icon'      => 'fa-solid fa-envelopes-bulk',
-            'tooltip'   => 'mail.title',
-            'showLink'  => true,
+            'nextRoute'         => 'final',
+            'uri'               => 'mail',
+            'action'            => [MailController::class, 'getScreen'],
+            'icon'              => 'fa-solid fa-envelopes-bulk',
+            'tooltip'           => 'mail.title',
+            'showLink'          => true,
+            'test'              => true,
+            'message_position'  => 'inline',
+            'form'              => [
+                [
+                    'id' => 'main',
+                    'rows' => [
+                        [
+                            [
+                                'name'  => 'MAIL_MAILER', 
+                                'label' => 'mail.mailer', 
+                                'col'   => 'col-4 mb-3', 
+                                'help'  => 'mail.mailer_help'
+                            ],
+                            [
+                                'name'  => 'MAIL_HOST',
+                                'label' => 'mail.host', 
+                                'col'   => 'col-4 mb-3', 
+                                'help'  => 'mail.host_help'
+                            ],
+                            [
+                                'name'  => 'MAIL_PORT', 
+                                'type'  => 'number', 
+                                'label' => 'mail.port', 
+                                'col'   => 'col-4 mb-3',
+                                'help'  => 'mail.port_help'
+                            ],
+                        ],
+                        [
+                            [
+                                'name'  => 'MAIL_FROM_ADDRESS', 
+                                'label' => 'mail.from_address', 
+                                'col'   => 'col-4 mb-3'
+                            ],
+                            [
+                                'name'      => 'MAIL_FROM_NAME', 
+                                'label'     => 'mail.from_name', 
+                                'required'  => false,
+                                'col'       => 'col-4 mb-3', 
+                                'help'      => 'mail.from_name_help'
+                            ],
+                            [
+                                'name'  => 'MAIL_DEBUG_TO', 
+                                'label' => 'mail.debug_to', 
+                                'col'   => 'col-4 mb-3',
+                                'help'  => 'mail.debug_to_help'
+                            ],
+                        ],
+                        [
+                            [
+                                'type'  => 'alert', 
+                                'level' => 'warning', 
+                                'label' => 'mail.admin_help'
+                            ],
+                        ],
+                        [
+                            [
+                                'name'      => 'MAIL_USERNAME', 
+                                'label'     => 'mail.username', 
+                                'required'  => false, 
+                                'col'       => 'col-3 mb-3'
+                            ],
+                            [
+                                'name'      => 'MAIL_PASSWORD', 
+                                'type'      => 'password', 
+                                'confirmed' => true, 
+                                'required'  => false,
+                                'label'     => 'mail.password', 
+                                'col'       => 'col-3 mb-3'
+                            ],
+                            [
+                                'name'      => 'MAIL_ENCRYPTION', 
+                                'label'     => 'mail.encryption', 
+                                'required'  => false, 
+                                'col'       => 'col-3 mb-3'
+                            ],
+                        ],
+                        [
+                            [
+                                'type'      => 'button', 
+                                'label'     => 'check', 
+                                'btn'       => 'btn-success', 
+                                'onclick'   => 'checkConnexion()'
+                            ],
+                        ],
+                    ],
+                ],
+            ],
         ],
 
         // ----- Vos étapes personnalisées : ajoutez simplement des entrées ici -----

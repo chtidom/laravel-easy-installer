@@ -10,10 +10,7 @@
     </div>
 @endsection
 
-@section('scripts')
-    <script>
-        var polling = false;
-
+@section('check_env')
         function checkEnv() {
             if (polling) return;
             var data = $("#env-form").serialize();
@@ -32,6 +29,11 @@
                 })
                 .fail(showError);
         }
+@endsection
+
+@section('extra_scripts')
+    <script>
+        var polling = false;
 
         function poll() {
             $.getJSON("{!! route('LaravelInstaller::databaseStatus') !!}", function (s) {
@@ -56,16 +58,6 @@
         function showError(xhr) {
             var msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Erreur inattendue';
             $.showToastr(msg, 'error');
-        }
-
-        function checkConnexion() {
-            $.easyAjax({
-                type: 'POST',
-                dataType: 'json',
-                url: "{!! route('LaravelInstaller::databaseTest') !!}",
-                data: $("#env-form").serialize(),
-                messagePosition: "toastr"
-            });
         }
     </script>
 @endsection

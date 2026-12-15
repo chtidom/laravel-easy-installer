@@ -1,5 +1,9 @@
-{{-- Gabarit générique d'une étape. Variables : $step, $notice, $sections, $screenData (cf. InstallerStepController).
-     Une vue spécifique peut ajouter @section('after_form') et surcharger @section('scripts'). --}}
+{{-- Gabarit générique d'une étape (cf. InstallerStepController pour les variables).
+     Points d'extension d'une vue spécifique :
+       @section('after_form')    contenu entre le formulaire et le bouton "Suivant"
+       @section('check_env')     remplace le corps de checkEnv()
+       @section('extra_scripts') scripts supplémentaires
+--}}
 @extends('installer::layouts.master')
 
 @section('title', trans("installer::installer_messages.{$step}.title"))
@@ -27,17 +31,44 @@
     <label class="required">{{ trans('installer::installer_messages.compulsory_fields') }}</label>
 @endsection
 
-{{-- Comportement par défaut : simple envoi du formulaire. Surchargé par les étapes qui ont un traitement propre. --}}
 @section('scripts')
     <script>
+        @hasSection('check_env')
+            @yield('check_env')
+        @else
         function checkEnv() {
             $.easyAjax({
                 url: "{!! route('LaravelInstaller::' . $step . 'Save') !!}",
                 type: "POST",
                 data: $("#env-form").serialize(),
                 container: "#env-form",
+                messagePosition: "{{ $messagePosition }}"
+            });
+        }
+        @endif
+
+        @if (!empty($test))
+        function checkConnexion() {
+            @if (!empty($testRequired))
+            @if (!empty($toastrPosition))
+            toastr.options = { positionClass: @json($toastrPosition) };
+            @endif
+            var missing = @json($testRequired).some(function (id) { return !$('#' + id).val(); });
+            if (missing) {
+                $.showToastr(@json(implode('<br>', array_map(fn ($k) => trans('installer::installer_messages.' . $k), $testError))), 'error');
+                return;
+            }
+            @endif
+
+            $.easyAjax({
+                type: 'POST',
+                dataType: 'json',
+                url: "{!! route('LaravelInstaller::' . $step . 'Test') !!}",
+                data: $("#env-form").serialize(),
                 messagePosition: "toastr"
             });
         }
+        @endif
     </script>
+    @yield('extra_scripts')
 @endsection

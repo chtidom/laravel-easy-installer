@@ -20,11 +20,11 @@ class FinalController extends Controller
         $nextUrl = null;
         foreach (config('installer.steps', []) as $index => $step) {
             if(!$step["showLink"]) continue;
-            if (!MenusHelper::isCompleted($step["key"])) {
+            if (!MenusHelper::isCompleted($index)) {
                 $finished = false;
                 // première étape non complète
                 if (is_null($nextUrl)) {
-                    $nextUrl = route('LaravelInstaller::'.$step["key"]);
+                    $nextUrl = route('LaravelInstaller::'.$index);
                 }
             }
         }
