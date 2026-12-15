@@ -58,6 +58,18 @@
         function showError(xhr) {
             var msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Erreur inattendue';
             $.showToastr(msg, 'error');
+
+            for (i in xhr.responseJSON.errors) {
+                var ele = $("#"+i); 
+                var anchor = ele.closest(".input-group");
+                if (anchor.length == 0) {
+                    anchor = ele;
+                }
+
+                ele.addClass("is-invalid");
+                anchor.after('<div class="invalid-feedback d-block">' +
+                    [].concat(xhr.responseJSON.errors[i]).join('<br>') + '</div>');
+            }
         }
     </script>
 @endsection
