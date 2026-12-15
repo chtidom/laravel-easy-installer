@@ -54,6 +54,12 @@ abstract class _CommonController extends Controller
             'sections'   => $sections,
             'screenData' => $this->loadScreenData($sections),
             'nextStep'   => MenusHelper::getNextStep($step),
+             // JS généré par le gabarit
+            'messagePosition' => $config['message_position'] ?? 'toastr',
+            'test'            => $config['test'] ?? false,
+            'testRequired'    => FormSchema::testRequiredNames($sections),
+            'testError'       => $config['test_error'] ?? [],
+            'toastrPosition'  => $config['toastr_position'] ?? null,
         ], $this->extraViewData()));
     }
 

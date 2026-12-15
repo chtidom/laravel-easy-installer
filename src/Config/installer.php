@@ -2,11 +2,9 @@
 
 use Chtidom\LaravelEasyInstaller\Controllers\DatabaseController;
 use Chtidom\LaravelEasyInstaller\Controllers\EnvironmentController;
-use Chtidom\LaravelEasyInstaller\Controllers\LdapController;
 use Chtidom\LaravelEasyInstaller\Controllers\MailController;
 use Chtidom\LaravelEasyInstaller\Controllers\PermissionsController;
 use Chtidom\LaravelEasyInstaller\Controllers\RequirementsController;
-use Chtidom\LaravelEasyInstaller\Controllers\SettingsController;
 use Chtidom\LaravelEasyInstaller\Controllers\WelcomeController;
 
 return [
@@ -142,27 +140,31 @@ return [
                             ],
                         ],
                         [
-                            ['name' => 'ADMIN_LOGIN', 'label' => 'environment.application_admin_id',
-                            'help' => 'environment.application_admin_id_help'],
-                            ['name' => 'ADMIN_EMAIL', 'label' => 'environment.application_admin_mail',
-                            'help' => 'environment.application_admin_mail_help'],
+                            [
+                                'name'  => 'ADMIN_LOGIN', 
+                                'label' => 'environment.application_admin_id',
+                                'help'  => 'environment.application_admin_id_help'
+                            ],
+                            [
+                                'name'  => 'ADMIN_EMAIL', 
+                                'label' => 'environment.application_admin_mail',
+                                'help'  => 'environment.application_admin_mail_help'
+                            ],
                         ],
                         [
-                            ['name' => 'ADMIN_PASSWORD', 'type' => 'password', 'confirmed' => true, 'prefill' => false,
-                            'label' => 'environment.application_admin_password',
-                            'help' => 'environment.application_admin_password_help', 'help_html' => true],
+                            [
+                                'name'      => 'ADMIN_PASSWORD', 
+                                'type'      => 'password', 
+                                'confirmed' => true, 
+                                'prefill'   => false,
+                                'label'     => 'environment.application_admin_password',
+                                'help'      => 'environment.application_admin_password_help', 
+                                'help_html' => true
+                            ],
                         ],
                     ],
                 ],
             ],
-        ],
-        'settings' => [
-            'nextRoute' => 'database',
-            'uri'       => 'settings',
-            'action'    => [SettingsController::class, 'getScreen'],
-            'icon'      => 'fa-solid fa-gears',
-            'tooltip'   => 'settings.title',
-            'showLink'  => true,
         ],
         'database' => [
             'nextRoute' => 'ldap',
@@ -254,14 +256,6 @@ return [
                 ],
             ],
         ],
-        'ldap' => [
-            'nextRoute' => 'mail',
-            'uri'       => 'ldap',
-            'action'    => [LdapController::class, 'getScreen'],
-            'icon'      => 'fa-solid fa-address-book',
-            'tooltip'   => 'ldap.title',
-            'showLink'  => true,
-        ],
         'mail' => [
             'nextRoute' => 'final',
             'uri'       => 'mail',
@@ -296,12 +290,6 @@ return [
             'method' => "post"
         ],
         [
-            'key'    => 'settingsSave',
-            'uri'    => 'settings/save',
-            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\SettingsController::class, 'save'],
-            'method' => "post"
-        ],
-        [
             'key'    => 'databaseSave',
             'uri'    => 'database/save',
             'action' => [\Chtidom\LaravelEasyInstaller\Controllers\DatabaseController::class, 'save'],
@@ -329,18 +317,6 @@ return [
             'key'    => 'databaseReset',
             'uri'    => 'database/reset',
             'action' => [\Chtidom\LaravelEasyInstaller\Controllers\DatabaseController::class, 'databasesReset'],
-            'method' => "post"
-        ],
-        [
-            'key'    => 'ldapSave',
-            'uri'    => 'ldap/save',
-            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\LdapController::class, 'save'],
-            'method' => "post"
-        ],
-         [
-            'key'    => 'ldapTest',
-            'uri'    => 'ldap/test',
-            'action' => [\Chtidom\LaravelEasyInstaller\Controllers\LdapController::class, 'test'],
             'method' => "post"
         ],
         [

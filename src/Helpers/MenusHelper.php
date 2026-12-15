@@ -44,16 +44,15 @@ class MenusHelper
             }
         }
 
-        // si l'étape courante est la dernière non complétée => on redirige sur final
-        if (in_array($currentStep, $arStepsNotCompleted) && count($arStepsNotCompleted) == 1){
-            return "final";
-        } else {
+        // si plusieurs étapes non complétées on prend la suivante sinon on redirige sur final
+        if (!in_array($currentStep, $arStepsNotCompleted) && count($arStepsNotCompleted) == 1){
             foreach ($arStepsNotCompleted as $key) {
                 if ($key !== $currentStep) {
                     return $key;
                 }
             }
         }
+        return "final";
     }
 
     public static function getStep(string $key): ?array
